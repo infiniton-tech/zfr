@@ -53,7 +53,7 @@ export async function PATCH(
       id,
       { $set: updateFields },
       { new: true }
-    ).populate("userId", "name email").lean();
+    ).populate("userId", "name email phone addresses").lean();
 
     const transitions: string[] = [];
     if (status && status !== existing.status) {

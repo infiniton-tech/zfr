@@ -26,7 +26,7 @@ export async function GET(request: Request) {
     if (status) query.status = status;
 
     const [orders, total] = await Promise.all([
-      Order.find(query).populate("userId", "name email").sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
+      Order.find(query).populate("userId", "name email phone addresses").sort({ createdAt: -1 }).skip(skip).limit(limit).lean(),
       Order.countDocuments(query),
     ]);
 
