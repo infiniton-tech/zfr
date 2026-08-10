@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, Fragment } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Table,
@@ -135,8 +135,8 @@ export default function AdminOrdersPage() {
             </TableHeader>
             <TableBody>
               {orders.map((o) => (
-                <>
-                  <TableRow key={o._id} className="cursor-pointer hover:bg-muted/50" onClick={() => toggleExpand(o._id)}>
+                <Fragment key={o._id}>
+                  <TableRow className="cursor-pointer hover:bg-muted/50" onClick={() => toggleExpand(o._id)}>
                     <TableCell className="font-semibold text-xs tracking-wider">{o.orderNumber}</TableCell>
                     <TableCell>
                       <div className="text-sm font-medium">{o.customerName || o.userId?.name || "Guest"}</div>
@@ -205,7 +205,7 @@ export default function AdminOrdersPage() {
 
                   {/* Expanded Detail Row */}
                   {expandedOrder === o._id && (
-                    <TableRow key={`${o._id}-detail`}>
+                    <TableRow>
                       <TableCell colSpan={9} className="bg-muted/30 p-6">
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                           {/* Customer Details */}
@@ -299,7 +299,7 @@ export default function AdminOrdersPage() {
                       </TableCell>
                     </TableRow>
                   )}
-                </>
+                </Fragment>
               ))}
               {orders.length === 0 && (
                 <TableRow>
