@@ -25,18 +25,18 @@ export function WelcomeSplash({ preloadImages }: WelcomeSplashProps) {
       window.scrollTo(0, 0);
     }
 
-    // Start fade-out after 1.8 seconds
+    // Start fade-out after 1 second
     const exitTimer = setTimeout(() => {
       setFadeOut(true);
-    }, 1800);
+    }, 1000);
 
-    // Unmount after fade-out finishes (2.4s total)
+    // Unmount after fade-out finishes (1.5s total)
     const unmountTimer = setTimeout(() => {
       setVisible(false);
       if (typeof window !== "undefined") {
         window.scrollTo(0, 0);
       }
-    }, 2400);
+    }, 1500);
 
     return () => {
       clearTimeout(exitTimer);
@@ -48,7 +48,7 @@ export function WelcomeSplash({ preloadImages }: WelcomeSplashProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] bg-neutral-950 text-white flex flex-col items-center justify-between py-16 px-6 select-none transition-opacity duration-600 ease-in-out ${
+      className={`fixed inset-0 z-[9999] bg-neutral-950 text-white flex flex-col items-center justify-between py-16 px-6 select-none transition-opacity duration-500 ease-in-out ${
         fadeOut ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >

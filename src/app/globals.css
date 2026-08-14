@@ -49,6 +49,9 @@
 }
 
 :root {
+  /* Site is light-themed only — prevents browser/OS auto dark mode
+     from inverting colors and hiding dark logos on dark backgrounds */
+  color-scheme: light;
   --background: #ffffff;
   --foreground: #1a1a1a;
   --card: #ffffff;
