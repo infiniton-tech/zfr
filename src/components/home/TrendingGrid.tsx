@@ -77,11 +77,11 @@ export function TrendingGrid({ initialCategories }: { initialCategories?: Trendi
   if (categories.length === 0) return null;
 
   return (
-    <section className="relative bg-white w-full py-6 md:py-10">
+    <section className="relative bg-background w-full py-6 md:py-10">
       {/* Section Header */}
       <div className="px-4 md:px-12 mb-6 flex items-center justify-between">
         <div>
-          <h2 className="text-sm md:text-base font-bold tracking-[0.2em] text-neutral-900 uppercase">
+          <h2 className="text-sm md:text-base font-bold tracking-[0.2em] text-ink uppercase">
             TRENDING CATEGORIES
           </h2>
           <p className="text-[11px] text-neutral-500 tracking-wider mt-0.5">
@@ -95,7 +95,7 @@ export function TrendingGrid({ initialCategories }: { initialCategories?: Trendi
             <button
               onClick={() => handleScroll("left")}
               disabled={!canScrollLeft}
-              className="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center bg-white hover:bg-black hover:text-white active:scale-95 transition-all disabled:opacity-30 disabled:pointer-events-none cursor-pointer shadow-sm"
+              className="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center bg-background hover:bg-brand hover:text-ivory active:scale-95 transition-all disabled:opacity-30 disabled:pointer-events-none cursor-pointer shadow-sm"
               aria-label="Previous"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -103,7 +103,7 @@ export function TrendingGrid({ initialCategories }: { initialCategories?: Trendi
             <button
               onClick={() => handleScroll("right")}
               disabled={!canScrollRight}
-              className="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center bg-white hover:bg-black hover:text-white active:scale-95 transition-all disabled:opacity-30 disabled:pointer-events-none cursor-pointer shadow-sm"
+              className="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center bg-background hover:bg-brand hover:text-ivory active:scale-95 transition-all disabled:opacity-30 disabled:pointer-events-none cursor-pointer shadow-sm"
               aria-label="Next"
             >
               <ChevronRight className="w-4 h-4" />
@@ -123,7 +123,7 @@ export function TrendingGrid({ initialCategories }: { initialCategories?: Trendi
             href={normalizeHref(cat.slug)}
             className="group relative block w-[42vw] sm:w-[30vw] md:w-[22vw] lg:w-[18vw] shrink-0 snap-start rounded-lg overflow-hidden"
           >
-            <div className="relative aspect-[3/4] overflow-hidden bg-neutral-100 w-full rounded-lg">
+            <div className="relative aspect-[3/4] overflow-hidden bg-muted w-full rounded-lg">
               <Image
                 src={cat.image}
                 alt={cat.name}
@@ -136,10 +136,10 @@ export function TrendingGrid({ initialCategories }: { initialCategories?: Trendi
               
               {/* Category Title Label */}
               <div className="absolute inset-x-0 bottom-0 p-3.5 text-center flex flex-col items-center justify-end">
-                <span className="text-white text-xs md:text-sm font-bold tracking-[0.18em] uppercase drop-shadow-md">
+                <span className="text-ivory text-xs md:text-sm font-bold tracking-[0.18em] uppercase drop-shadow-md">
                   {cat.name}
                 </span>
-                <span className="text-[9px] text-white/80 font-medium tracking-widest mt-1 uppercase border-b border-white/40 pb-0.5 group-hover:border-white transition-all">
+                <span className="text-[9px] text-white/80 font-medium tracking-widest mt-1 uppercase border-b border-white/40 pb-0.5 group-hover:border-background transition-all">
                   Shop Now →
                 </span>
               </div>

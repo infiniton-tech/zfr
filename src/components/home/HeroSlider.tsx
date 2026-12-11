@@ -61,7 +61,7 @@ export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroS
 
   return (
     <div
-      className={`relative w-full overflow-hidden ${compact ? "aspect-[4/5] sm:aspect-[3/4] min-h-[440px] max-h-[600px] bg-neutral-900" : "h-screen"}`}
+      className={`relative w-full overflow-hidden ${compact ? "aspect-[4/5] sm:aspect-[3/4] min-h-[440px] max-h-[600px] bg-brand-deep" : "h-screen"}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={handleTouchStart}
@@ -87,8 +87,8 @@ export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroS
                   className="object-cover w-full h-full"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20 pointer-events-none" />
-                <div className="absolute inset-x-0 bottom-0 pb-10 flex flex-col items-center text-white text-center px-6">
-                  <h2 className="text-xl font-semibold tracking-[0.2em] drop-shadow-md uppercase text-white mb-1">
+                <div className="absolute inset-x-0 bottom-0 pb-10 flex flex-col items-center text-ivory text-center px-6">
+                  <h2 className="text-xl font-semibold tracking-[0.2em] drop-shadow-md uppercase text-ivory mb-1">
                     {hero.title}
                   </h2>
                   {hero.subtitle && (
@@ -97,7 +97,7 @@ export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroS
                     </p>
                   )}
                   {hero.ctaText && (
-                    <span className="inline-block bg-white text-black text-[11px] font-bold tracking-[0.2em] px-6 py-2.5 rounded-sm shadow-lg uppercase transition-all active:scale-95">
+                    <span className="inline-block bg-ivory text-brand text-[11px] font-bold tracking-[0.2em] px-6 py-2.5 rounded-sm shadow-lg uppercase transition-all active:scale-95">
                       {hero.ctaText}
                     </span>
                   )}
@@ -125,14 +125,14 @@ export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroS
             <>
               <button
                 onClick={() => goTo(index - 1)}
-                className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-sm flex items-center justify-center text-white transition-colors"
+                className="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-ivory/20 hover:bg-ivory/40 backdrop-blur-sm flex items-center justify-center text-ivory transition-colors"
                 aria-label="Previous slide"
               >
                 <ChevronLeft className="w-5 h-5" />
               </button>
               <button
                 onClick={() => goTo(index + 1)}
-                className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-sm flex items-center justify-center text-white transition-colors"
+                className="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-ivory/20 hover:bg-ivory/40 backdrop-blur-sm flex items-center justify-center text-ivory transition-colors"
                 aria-label="Next slide"
               >
                 <ChevronRight className="w-5 h-5" />
@@ -147,7 +147,7 @@ export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroS
                 key={i}
                 onClick={() => goTo(i)}
                 className={`rounded-full transition-all duration-300 ${
-                  i === index ? "w-6 h-1.5 bg-white" : "w-1.5 h-1.5 bg-white/50 hover:bg-white/80"
+                  i === index ? "w-6 h-1.5 bg-background" : "w-1.5 h-1.5 bg-ivory/50 hover:bg-ivory/80"
                 }`}
                 aria-label={`Go to slide ${i + 1}`}
               />

@@ -26,7 +26,7 @@ export function WishlistButton({ productId, className, showLabel = false }: Wish
       onClick={handleToggle}
       className={cn(
         "flex items-center justify-center gap-2 p-4 border border-border transition-colors",
-        inWishlist ? "border-red-200 bg-red-50 text-red-500" : "hover:border-black",
+        inWishlist ? "border-crimson/30 bg-crimson/5 text-crimson" : "hover:border-brand",
         className
       )}
       aria-label="Add to wishlist"

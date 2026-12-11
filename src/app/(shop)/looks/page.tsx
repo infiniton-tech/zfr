@@ -32,7 +32,7 @@ export default function LooksPage() {
   }, []);
 
   return (
-    <div className="pt-[56px] min-h-screen bg-white">
+    <div className="pt-[56px] min-h-screen bg-background">
       <div className="px-4 md:px-8 py-8">
         <div className="text-center mb-10">
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4">#INZFR</h1>
@@ -62,7 +62,7 @@ export default function LooksPage() {
                     sizes="(max-width: 768px) 50vw, 25vw"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/40 transition-all flex flex-col justify-end p-3 opacity-0 group-hover:opacity-100">
-                    {look.userName && <p className="text-xs font-semibold text-white">{look.userName}</p>}
+                    {look.userName && <p className="text-xs font-semibold text-ivory">{look.userName}</p>}
                     {look.instagramHandle && <p className="text-[10px] text-white/80">{look.instagramHandle}</p>}
                   </div>
                 </div>

@@ -101,13 +101,13 @@ export default async function ProductListingPage({
   return (
     <Suspense fallback={
       <div className="pt-[56px] px-4 md:px-8 py-6 md:py-10">
-        <div className="h-4 w-40 bg-neutral-200 rounded animate-pulse mb-8" />
+        <div className="h-4 w-40 bg-border rounded animate-pulse mb-8" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <div key={i} className="space-y-3">
-              <div className="aspect-[3/4] bg-neutral-100 rounded animate-pulse w-full" />
-              <div className="h-3 w-3/4 bg-neutral-200 rounded animate-pulse" />
-              <div className="h-3 w-1/4 bg-neutral-200 rounded animate-pulse" />
+              <div className="aspect-[3/4] bg-muted rounded animate-pulse w-full" />
+              <div className="h-3 w-3/4 bg-border rounded animate-pulse" />
+              <div className="h-3 w-1/4 bg-border rounded animate-pulse" />
             </div>
           ))}
         </div>
