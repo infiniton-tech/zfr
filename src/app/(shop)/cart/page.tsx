@@ -23,13 +23,13 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <div className="pt-[56px] min-h-screen bg-white flex flex-col items-center justify-center px-4">
+      <div className="pt-[56px] min-h-screen bg-background flex flex-col items-center justify-center px-4">
         <ShoppingBag className="w-12 h-12 text-muted-foreground mb-4" />
         <h1 className="text-xl font-medium mb-2">Your cart is empty</h1>
         <p className="text-sm text-muted-foreground mb-6">Add some items to get started</p>
         <Link
           href="/woman"
-          className="bg-black text-white text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-black/90 transition-colors"
+          className="bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-brand-hover transition-colors"
         >
           CONTINUE SHOPPING
         </Link>
@@ -38,7 +38,7 @@ export default function CartPage() {
   }
 
   return (
-    <div className="pt-[56px] min-h-screen bg-white">
+    <div className="pt-[56px] min-h-screen bg-background">
       <div className="px-4 md:px-8 py-8 max-w-6xl mx-auto">
         <h1 className="text-lg font-medium tracking-wide mb-8">SHOPPING BAG ({items.length})</h1>
 
@@ -108,7 +108,7 @@ export default function CartPage() {
             </div>
             <button
               onClick={handleCheckout}
-              className="block w-full mt-6 bg-black text-white text-center text-xs font-medium tracking-[0.2em] py-4 hover:bg-black/90 transition-colors cursor-pointer"
+              className="block w-full mt-6 bg-brand text-ivory text-center text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors cursor-pointer"
             >
               CHECKOUT
             </button>

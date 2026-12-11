@@ -43,15 +43,15 @@ async function getRelatedProducts(gender: string, excludeSlug: string) {
 
 function ProductPageSkeleton() {
   return (
-    <div className="pt-[56px] min-h-screen bg-white animate-pulse">
+    <div className="pt-[56px] min-h-screen bg-background animate-pulse">
       <div className="px-4 md:px-8 py-6 md:py-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           {/* Image Gallery Skeleton */}
           <div className="space-y-3">
-            <div className="relative aspect-[3/4] bg-neutral-100 w-full" />
+            <div className="relative aspect-[3/4] bg-muted w-full" />
             <div className="grid grid-cols-4 gap-2">
               {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="relative aspect-square bg-neutral-100" />
+                <div key={i} className="relative aspect-square bg-muted" />
               ))}
             </div>
           </div>
@@ -59,17 +59,17 @@ function ProductPageSkeleton() {
           {/* Product Info Skeleton */}
           <div className="md:pt-4 space-y-6">
             <div className="space-y-2">
-              <div className="h-6 w-3/4 bg-neutral-200 rounded" />
-              <div className="h-4 w-1/4 bg-neutral-200 rounded" />
+              <div className="h-6 w-3/4 bg-border rounded" />
+              <div className="h-4 w-1/4 bg-border rounded" />
             </div>
-            <div className="h-12 w-full bg-neutral-200 rounded" />
+            <div className="h-12 w-full bg-border rounded" />
             <div className="flex gap-3">
-              <div className="h-12 flex-1 bg-neutral-200 rounded" />
-              <div className="h-12 flex-1 bg-neutral-200 rounded" />
+              <div className="h-12 flex-1 bg-border rounded" />
+              <div className="h-12 flex-1 bg-border rounded" />
             </div>
             <div className="space-y-3">
               {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="h-10 w-full bg-neutral-100 rounded" />
+                <div key={i} className="h-10 w-full bg-muted rounded" />
               ))}
             </div>
           </div>
@@ -110,7 +110,7 @@ async function ProductPageWrapper({ slug }: { slug: string }) {
   const related = await getRelatedProducts(product.gender, slug);
 
   return (
-    <div className="pt-[56px] min-h-screen bg-white">
+    <div className="pt-[56px] min-h-screen bg-background">
       <TrackProductView productId={product._id} productName={product.name} price={product.price} />
       <div className="px-4 md:px-8 py-6 md:py-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
@@ -155,7 +155,7 @@ async function ProductPageWrapper({ slug }: { slug: string }) {
             {/* Wishlist / Share */}
             <div className="flex items-center gap-3 mt-4 mb-8">
               <WishlistButton productId={product._id} className="flex-1 text-xs tracking-wider" showLabel />
-              <button className="flex-1 flex items-center justify-center gap-2 p-4 border border-border hover:border-black transition-colors text-xs tracking-wider" aria-label="Share">
+              <button className="flex-1 flex items-center justify-center gap-2 p-4 border border-border hover:border-brand transition-colors text-xs tracking-wider" aria-label="Share">
                 <Share2 className="w-4 h-4" />
                 SHARE
               </button>

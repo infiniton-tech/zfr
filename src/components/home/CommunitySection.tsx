@@ -50,14 +50,14 @@ export function CommunitySection() {
       </div>
 
       {/* Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center py-20 md:py-32 text-center text-white px-4">
+      <div className="relative z-10 flex flex-col items-center justify-center py-20 md:py-32 text-center text-ivory px-4">
         <h2 className="text-5xl md:text-7xl font-bold tracking-tight mb-4">#INZFR</h2>
         <p className="text-sm md:text-base font-light tracking-wider mb-8 max-w-md">
           Get inspired by our community and share your looks using #INZFR and mentioning @zfr
         </p>
         <Link
           href="/looks"
-          className="inline-block bg-white text-black text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-black hover:text-white transition-colors duration-300"
+          className="inline-block bg-ivory text-brand text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-brand hover:text-ivory transition-colors duration-300"
         >
           SEE MORE LOOKS
         </Link>

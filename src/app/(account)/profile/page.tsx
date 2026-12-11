@@ -83,7 +83,7 @@ export default function ProfilePage() {
           </div>
           <Link
             href="/admin"
-            className="self-start sm:self-auto bg-black text-white text-xs font-medium tracking-[0.2em] px-6 py-3 hover:bg-black/90 transition-colors"
+            className="self-start sm:self-auto bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-6 py-3 hover:bg-brand-hover transition-colors"
           >
             GO TO ADMIN
           </Link>
@@ -99,14 +99,14 @@ export default function ProfilePage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="email" className="text-xs tracking-wider">EMAIL</Label>
-            <Input id="email" type="email" value={email} disabled className="rounded-none bg-neutral-100 cursor-not-allowed text-muted-foreground" />
+            <Input id="email" type="email" value={email} disabled className="rounded-none bg-muted cursor-not-allowed text-muted-foreground" />
             <p className="text-[10px] text-muted-foreground">Email address cannot be changed.</p>
           </div>
           <div className="space-y-2">
             <Label htmlFor="phone" className="text-xs tracking-wider">PHONE</Label>
             <Input id="phone" value={phone} onChange={(e) => setPhone(e.target.value)} className="rounded-none" placeholder="+971 XX XXX XXXX" />
           </div>
-          <button type="submit" disabled={loading} className="bg-black text-white text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-black/90 transition-colors disabled:opacity-50">
+          <button type="submit" disabled={loading} className="bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-brand-hover transition-colors disabled:opacity-50">
             {loading ? "SAVING..." : "SAVE CHANGES"}
           </button>
         </form>

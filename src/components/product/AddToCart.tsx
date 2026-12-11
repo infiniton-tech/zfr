@@ -80,7 +80,7 @@ export function AddToCart({ product }: AddToCartProps) {
                 key={color.name}
                 onClick={() => setSelectedColor(color.name)}
                 className={`w-8 h-8 rounded-full border-2 transition-colors ${
-                  selectedColor === color.name ? "border-black" : "border-transparent hover:border-gray-400"
+                  selectedColor === color.name ? "border-brand" : "border-transparent hover:border-gray-400"
                 }`}
                 style={{ backgroundColor: color.hex }}
                 title={color.name}
@@ -102,9 +102,9 @@ export function AddToCart({ product }: AddToCartProps) {
                 onClick={() => setSelectedSize(size.name)}
                 className={`min-w-[48px] px-3 py-2 text-xs border transition-colors ${
                   selectedSize === size.name
-                    ? "bg-black text-white border-black"
+                    ? "bg-brand text-ivory border-brand"
                     : size.inStock
-                    ? "border-border hover:border-black"
+                    ? "border-border hover:border-brand"
                     : "border-border text-muted-foreground line-through cursor-not-allowed"
                 }`}
               >
@@ -127,13 +127,13 @@ export function AddToCart({ product }: AddToCartProps) {
         <div className="space-y-3">
           <button
             onClick={handleBuyNow}
-            className="w-full bg-black text-white text-xs font-medium tracking-[0.2em] py-4 hover:bg-black/90 transition-colors uppercase"
+            className="w-full bg-brand text-ivory text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors uppercase"
           >
             Buy Now
           </button>
           <button
             onClick={handleAddToCart}
-            className="w-full border border-black text-black text-xs font-medium tracking-[0.2em] py-4 hover:bg-black hover:text-white transition-colors uppercase"
+            className="w-full border border-brand text-ink text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand hover:text-ivory transition-colors uppercase"
           >
             Add to Cart
           </button>

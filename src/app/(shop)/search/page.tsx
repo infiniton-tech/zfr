@@ -11,7 +11,7 @@ export default function SearchPage() {
 
 function SearchSkeleton() {
   return (
-    <div className="pt-[56px] min-h-screen bg-white">
+    <div className="pt-[56px] min-h-screen bg-background">
       <div className="px-4 md:px-8 py-8">
         <div className="h-6 bg-muted w-64 mb-8" />
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

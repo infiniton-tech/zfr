@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
-import { Geist } from "next/font/google";
+import { Geist, Bodoni_Moda } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "@/components/ui/sonner";
 import { SessionProvider } from "next-auth/react";
@@ -12,8 +12,16 @@ const geist = Geist({
   variable: "--font-sans",
 });
 
+// Didone serif that matches the ZFR wordmark — used for display headings
+const bodoni = Bodoni_Moda({
+  subsets: ["latin"],
+  variable: "--font-bodoni",
+  display: "swap",
+});
+
 export const viewport: Viewport = {
   colorScheme: "light",
+  themeColor: "#04291a",
 };
 
 export const metadata: Metadata = {
@@ -27,7 +35,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={geist.variable} suppressHydrationWarning>
+    <html lang="en" className={`${geist.variable} ${bodoni.variable}`} suppressHydrationWarning>
       <body className="min-h-screen bg-background font-sans antialiased pb-[64px] md:pb-0" suppressHydrationWarning>
         <SessionProvider>
           {children}

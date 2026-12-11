@@ -73,10 +73,10 @@ export function SocialFloatingStack() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Facebook"
-          className="group relative w-10 h-10 md:w-11 md:h-11 rounded-full bg-[#1877F2] hover:bg-[#0d65d9] text-white flex items-center justify-center shadow-lg active:scale-95 transition-transform hover:scale-105"
+          className="group relative w-10 h-10 md:w-11 md:h-11 rounded-full bg-[#1877F2] hover:bg-[#0d65d9] text-ivory flex items-center justify-center shadow-lg active:scale-95 transition-transform hover:scale-105"
         >
           <FacebookIcon className="w-4.5 h-4.5" />
-          <span className="absolute right-13 bg-black text-white text-[10px] font-bold tracking-wider px-2 py-0.5 rounded shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none uppercase">
+          <span className="absolute right-13 bg-brand text-ivory text-[10px] font-bold tracking-wider px-2 py-0.5 rounded shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none uppercase">
             Facebook
           </span>
         </a>
@@ -87,10 +87,10 @@ export function SocialFloatingStack() {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Instagram"
-          className="group relative w-10 h-10 md:w-11 md:h-11 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 hover:opacity-90 text-white flex items-center justify-center shadow-lg active:scale-95 transition-transform hover:scale-105"
+          className="group relative w-10 h-10 md:w-11 md:h-11 rounded-full bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 hover:opacity-90 text-ivory flex items-center justify-center shadow-lg active:scale-95 transition-transform hover:scale-105"
         >
           <InstagramIcon className="w-4.5 h-4.5" />
-          <span className="absolute right-13 bg-black text-white text-[10px] font-bold tracking-wider px-2 py-0.5 rounded shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none uppercase">
+          <span className="absolute right-13 bg-brand text-ivory text-[10px] font-bold tracking-wider px-2 py-0.5 rounded shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none uppercase">
             Instagram
           </span>
         </a>
@@ -99,11 +99,11 @@ export function SocialFloatingStack() {
       {/* Primary Floating WhatsApp Button (Compact & Unobtrusive) */}
       <button
         onClick={() => setExpanded(!expanded)}
-        className="group relative w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#25D366] hover:bg-[#1EBE5A] text-white flex items-center justify-center shadow-xl border border-white/20 active:scale-95 transition-all duration-300 cursor-pointer"
+        className="group relative w-11 h-11 md:w-12 md:h-12 rounded-full bg-[#25D366] hover:bg-[#1EBE5A] text-ivory flex items-center justify-center shadow-xl border border-white/20 active:scale-95 transition-all duration-300 cursor-pointer"
         aria-label="Contact ZFR"
       >
         <WhatsAppIcon className="w-5.5 h-5.5" />
-        <span className="absolute right-14 bg-black text-white text-[10px] font-bold tracking-wider px-2.5 py-1 rounded shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none uppercase">
+        <span className="absolute right-14 bg-brand text-ivory text-[10px] font-bold tracking-wider px-2.5 py-1 rounded shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none uppercase">
           {expanded ? "Close Social" : "WhatsApp & Social"}
         </span>
       </button>

@@ -28,7 +28,7 @@ export function ProductCard({ product }: ProductCardProps) {
   return (
     <div className="group flex flex-col h-full">
       {/* Image Container */}
-      <div className="relative block aspect-[3/4] overflow-hidden rounded-lg bg-neutral-100 mb-2.5">
+      <div className="relative block aspect-[3/4] overflow-hidden rounded-lg bg-muted mb-2.5">
         <Link href={`/product/${product.slug}`} className="block relative w-full h-full">
           <Image
             src={product.images[0]}
@@ -42,12 +42,12 @@ export function ProductCard({ product }: ProductCardProps) {
         {/* Badges */}
         <div className="absolute top-2 left-2 flex flex-col gap-1 z-10 pointer-events-none">
           {product.isSale && (
-            <span className="bg-red-600 text-white text-[9px] font-bold tracking-widest px-2 py-0.5 rounded-sm uppercase shadow-sm">
+            <span className="bg-crimson text-ivory text-[9px] font-bold tracking-widest px-2 py-0.5 rounded-sm uppercase shadow-sm">
               SALE
             </span>
           )}
           {product.isNewArrival && !product.isSale && (
-            <span className="bg-black text-white text-[9px] font-bold tracking-widest px-2 py-0.5 rounded-sm uppercase shadow-sm">
+            <span className="bg-brand text-ivory text-[9px] font-bold tracking-widest px-2 py-0.5 rounded-sm uppercase shadow-sm">
               NEW
             </span>
           )}
@@ -63,8 +63,8 @@ export function ProductCard({ product }: ProductCardProps) {
           className={cn(
             "absolute top-2 right-2 p-2 rounded-full shadow-sm backdrop-blur-sm transition-all duration-300 z-10",
             inWishlist
-              ? "bg-red-50 text-red-500 scale-105"
-              : "bg-white/80 hover:bg-white text-neutral-700 hover:text-black hover:scale-105"
+              ? "bg-ivory text-crimson scale-105"
+              : "bg-ivory/80 hover:bg-background text-neutral-700 hover:text-brand hover:scale-105"
           )}
           aria-label="Add to wishlist"
         >
@@ -81,7 +81,7 @@ export function ProductCard({ product }: ProductCardProps) {
               {product.colors.slice(0, 4).map((color) => (
                 <div
                   key={color.name}
-                  className="w-2.5 h-2.5 rounded-full border border-neutral-200"
+                  className="w-2.5 h-2.5 rounded-full border border-border"
                   style={{ backgroundColor: color.hex }}
                   title={color.name}
                 />
@@ -91,7 +91,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
           <Link
             href={`/product/${product.slug}`}
-            className="text-xs font-medium text-neutral-800 line-clamp-2 leading-snug hover:text-black transition-colors"
+            className="text-xs font-medium text-ink/85 line-clamp-2 leading-snug hover:text-brand transition-colors"
           >
             {product.name}
           </Link>
@@ -99,7 +99,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
         <div className="mt-1.5 flex items-center justify-between">
           <div className="flex items-baseline gap-1.5">
-            <span className="text-xs font-bold text-neutral-900">{formatPrice(product.price)}</span>
+            <span className="text-xs font-bold text-ink">{formatPrice(product.price)}</span>
             {product.compareAtPrice && (
               <span className="text-[10px] text-neutral-400 line-through">
                 {formatPrice(product.compareAtPrice)}

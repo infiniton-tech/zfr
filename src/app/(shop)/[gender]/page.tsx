@@ -68,12 +68,12 @@ async function getCategoryData(slug: string) {
 
 export default async function GenderPage({ params }: { params: Promise<{ gender: string }> }) {
   return (
-    <div className="pt-[56px] pb-16 bg-white">
+    <div className="pt-[56px] pb-16 bg-background">
       <Suspense fallback={
-        <div className="relative aspect-[16/9] md:aspect-[21/9] w-full bg-neutral-100 animate-pulse flex items-center justify-center">
+        <div className="relative aspect-[16/9] md:aspect-[21/9] w-full bg-muted animate-pulse flex items-center justify-center">
           <div className="text-center space-y-3">
-            <div className="h-6 w-32 bg-neutral-200 mx-auto rounded animate-pulse" />
-            <div className="h-4 w-48 bg-neutral-200 mx-auto rounded animate-pulse" />
+            <div className="h-6 w-32 bg-border mx-auto rounded animate-pulse" />
+            <div className="h-4 w-48 bg-border mx-auto rounded animate-pulse" />
           </div>
         </div>
       }>
@@ -84,12 +84,12 @@ export default async function GenderPage({ params }: { params: Promise<{ gender:
 
       <Suspense fallback={
         <div className="py-12 md:py-16 px-4 md:px-12">
-          <div className="h-4 w-40 bg-neutral-200 rounded animate-pulse mb-8" />
+          <div className="h-4 w-40 bg-border rounded animate-pulse mb-8" />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="space-y-3">
-                <div className="aspect-[3/4] bg-neutral-100 rounded animate-pulse w-full" />
-                <div className="h-3 w-3/4 bg-neutral-200 rounded animate-pulse" />
+                <div className="aspect-[3/4] bg-muted rounded animate-pulse w-full" />
+                <div className="h-3 w-3/4 bg-border rounded animate-pulse" />
               </div>
             ))}
           </div>
@@ -154,7 +154,7 @@ async function CategoriesWrapper({ gender }: { gender: string }) {
   // If no categories at all, show fallback message
   if (allCategories.length === 0) {
     return (
-      <section className="py-12 md:py-16 px-4 md:px-12 bg-white">
+      <section className="py-12 md:py-16 px-4 md:px-12 bg-background">
         <h2 className="text-sm font-medium tracking-[0.1em] mb-8 uppercase">Shop by Category</h2>
         <p className="text-sm text-muted-foreground">No categories available</p>
       </section>
@@ -186,7 +186,7 @@ async function CategoriesWrapper({ gender }: { gender: string }) {
   }));
 
   return (
-    <section className="py-12 md:py-16 px-4 md:px-12 bg-white">
+    <section className="py-12 md:py-16 px-4 md:px-12 bg-background">
       <h2 className="text-sm font-medium tracking-[0.1em] mb-8 uppercase">Shop by Category</h2>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {displayItems.map((cat: DisplayCategory) => (
@@ -202,7 +202,7 @@ async function CategoriesWrapper({ gender }: { gender: string }) {
                     sizes="25vw"
                   />
                 ) : (
-                  <div className="absolute inset-0 bg-neutral-100 flex items-center justify-center">
+                  <div className="absolute inset-0 bg-muted flex items-center justify-center">
                     <span className="text-neutral-400 text-xs tracking-widest uppercase">{cat.name}</span>
                   </div>
                 )}
@@ -218,7 +218,7 @@ async function CategoriesWrapper({ gender }: { gender: string }) {
                     <Link
                       key={sub._id}
                       href={`/${gender}/${sub.slug}`}
-                      className="text-[10px] text-muted-foreground hover:text-black transition-colors"
+                      className="text-[10px] text-muted-foreground hover:text-brand transition-colors"
                     >
                       {sub.name}
                     </Link>
