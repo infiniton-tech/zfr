@@ -4,7 +4,7 @@ export default function RootLoading() {
   return (
     <div
       className="fixed inset-0 z-[9999] flex select-none flex-col items-center justify-between bg-brand-fabric px-6 py-16 text-ivory"
-      style={{ backgroundColor: "#04291a" }}
+      style={{ backgroundColor: "#0f0d0d" }}
       role="status"
       aria-label="Loading ZFR"
     >

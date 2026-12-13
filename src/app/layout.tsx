@@ -21,7 +21,7 @@ const bodoni = Bodoni_Moda({
 
 export const viewport: Viewport = {
   colorScheme: "light",
-  themeColor: "#04291a",
+  themeColor: "#0f0d0d",
 };
 
 export const metadata: Metadata = {

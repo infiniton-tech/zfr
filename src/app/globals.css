@@ -12,10 +12,10 @@
   --font-heading: var(--font-bodoni);
   --font-serif: var(--font-bodoni);
 
-  /* ZFR brand palette (from the official Facebook page identity) */
-  --color-brand: var(--zfr-green);
-  --color-brand-deep: var(--zfr-green-deep);
-  --color-brand-hover: var(--zfr-green-hover);
+  /* ZFR brand palette (red and black, from the official Facebook page) */
+  --color-brand: var(--zfr-red);
+  --color-brand-deep: var(--zfr-black);
+  --color-brand-hover: var(--zfr-red-hover);
   --color-ivory: var(--zfr-ivory);
   --color-ivory-soft: var(--zfr-ivory-soft);
   --color-crimson: var(--zfr-crimson);
@@ -63,14 +63,14 @@
      from inverting colors and hiding dark logos on dark backgrounds */
   color-scheme: light;
 
-  /* ZFR Brand — forest green, ivory and crimson */
-  --zfr-green: #0b3d24;
-  --zfr-green-deep: #04291a;
-  --zfr-green-hover: #145232;
-  --zfr-ivory: #f6f1e7;
-  --zfr-ivory-soft: #fbf8f2;
-  --zfr-crimson: #960202;
-  --zfr-ink: #16211b;
+  /* ZFR Brand — deep red and black, with ivory for text on dark */
+  --zfr-red: #960202;
+  --zfr-red-hover: #7a0101;
+  --zfr-black: #0f0d0d;
+  --zfr-ivory: #f7f3ee;
+  --zfr-ivory-soft: #fcfbf9;
+  --zfr-crimson: #c1121f;
+  --zfr-ink: #171313;
 
   --background: var(--zfr-ivory-soft);
   --foreground: var(--zfr-ink);
@@ -78,32 +78,32 @@
   --card-foreground: var(--zfr-ink);
   --popover: var(--zfr-ivory-soft);
   --popover-foreground: var(--zfr-ink);
-  --primary: var(--zfr-green);
+  --primary: var(--zfr-red);
   --primary-foreground: var(--zfr-ivory);
-  --secondary: #efe8da;
+  --secondary: #f1edea;
   --secondary-foreground: var(--zfr-ink);
-  --muted: #efe8da;
-  --muted-foreground: #5f675f;
-  --accent: #efe8da;
+  --muted: #f1edea;
+  --muted-foreground: #6b6463;
+  --accent: #f1edea;
   --accent-foreground: var(--zfr-ink);
   --destructive: #b3261e;
-  --border: #e4dccb;
-  --input: #e4dccb;
-  --ring: var(--zfr-green);
+  --border: #e6e0dc;
+  --input: #e6e0dc;
+  --ring: var(--zfr-red);
   --radius: 0rem;
-  --chart-1: var(--zfr-green);
-  --chart-2: var(--zfr-crimson);
-  --chart-3: #7a8b7f;
-  --chart-4: #c9bfa9;
-  --chart-5: #e4dccb;
+  --chart-1: var(--zfr-red);
+  --chart-2: var(--zfr-black);
+  --chart-3: #3a3434;
+  --chart-4: #c9c0bc;
+  --chart-5: #e6e0dc;
   --sidebar: var(--zfr-ivory-soft);
   --sidebar-foreground: var(--zfr-ink);
-  --sidebar-primary: var(--zfr-green);
+  --sidebar-primary: var(--zfr-red);
   --sidebar-primary-foreground: var(--zfr-ivory);
-  --sidebar-accent: #efe8da;
+  --sidebar-accent: #f1edea;
   --sidebar-accent-foreground: var(--zfr-ink);
-  --sidebar-border: #e4dccb;
-  --sidebar-ring: var(--zfr-green);
+  --sidebar-border: #e6e0dc;
+  --sidebar-ring: var(--zfr-red);
 
   --zfr-header-height: 56px;
   --zfr-section-padding: 48px;
@@ -134,7 +134,7 @@
   }
   
   .animate-shimmer {
-    background-image: linear-gradient(90deg, var(--color-muted) 25%, #e8dfcd 50%, var(--color-muted) 75%);
+    background-image: linear-gradient(90deg, var(--color-muted) 25%, #e9e4e0 50%, var(--color-muted) 75%);
     background-size: 200% 100%;
     animation: shimmer-anim 1.5s infinite linear;
   }
@@ -162,12 +162,12 @@
   }
 }
 
-/* Brand texture — deep green "fabric" used on the footer and splash,
-   echoing the velvet cover on the official ZFR page */
+/* Brand texture — near-black with a faint red glow, used on the footer,
+   splash and loading screen (echoes the red-and-black ZFR posts) */
 .bg-brand-fabric {
-  background-color: var(--zfr-green-deep);
+  background-color: var(--zfr-black);
   background-image:
-    radial-gradient(120% 80% at 20% 10%, rgb(255 255 255 / 0.06), transparent 60%),
-    radial-gradient(90% 70% at 85% 90%, rgb(0 0 0 / 0.35), transparent 65%),
-    linear-gradient(160deg, #0c3a22 0%, #04291a 55%, #03200f 100%);
+    radial-gradient(110% 80% at 15% 0%, rgb(150 2 2 / 0.28), transparent 60%),
+    radial-gradient(90% 70% at 90% 100%, rgb(0 0 0 / 0.5), transparent 65%),
+    linear-gradient(160deg, #1a1212 0%, #0f0d0d 55%, #080707 100%);
 }

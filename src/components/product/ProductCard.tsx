@@ -47,7 +47,7 @@ export function ProductCard({ product }: ProductCardProps) {
             </span>
           )}
           {product.isNewArrival && !product.isSale && (
-            <span className="bg-brand text-ivory text-[9px] font-bold tracking-widest px-2 py-0.5 rounded-sm uppercase shadow-sm">
+            <span className="bg-brand-deep text-ivory text-[9px] font-bold tracking-widest px-2 py-0.5 rounded-sm uppercase shadow-sm">
               NEW
             </span>
           )}
