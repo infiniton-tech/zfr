@@ -32,7 +32,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-[60] bg-white">
+    <div className="fixed inset-0 z-[60] bg-background">
       <div className="flex items-center justify-between px-4 md:px-8 h-[56px] border-b border-border">
         <form onSubmit={handleSubmit} className="flex-1 flex items-center gap-3">
           <Search className="w-5 h-5 text-muted-foreground" />

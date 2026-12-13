@@ -42,7 +42,7 @@ export function SearchContent() {
   }, [search]);
 
   return (
-    <div className="pt-[56px] min-h-screen bg-white">
+    <div className="pt-[56px] min-h-screen bg-background">
       <div className="px-4 md:px-8 py-8">
         <div className="flex items-center gap-3 mb-8">
           <SearchIcon className="w-5 h-5 text-muted-foreground" />

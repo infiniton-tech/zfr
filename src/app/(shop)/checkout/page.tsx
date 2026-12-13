@@ -210,7 +210,7 @@ export default function CheckoutPage() {
 
   if (status === "loading") {
     return (
-      <div className="pt-[56px] min-h-screen bg-white flex items-center justify-center">
+      <div className="pt-[56px] min-h-screen bg-background flex items-center justify-center">
         <p className="text-sm text-muted-foreground">Verifying session...</p>
       </div>
     );
@@ -218,10 +218,10 @@ export default function CheckoutPage() {
 
   if (items.length === 0 && !completed) {
     return (
-      <div className="pt-[56px] min-h-screen bg-white flex flex-col items-center justify-center px-4">
+      <div className="pt-[56px] min-h-screen bg-background flex flex-col items-center justify-center px-4">
         <h1 className="text-xl font-medium mb-2">Your cart is empty</h1>
         <p className="text-sm text-muted-foreground mb-6">Add items to proceed to checkout</p>
-        <Link href="/woman" className="bg-black text-white text-xs font-medium tracking-[0.2em] px-8 py-3">
+        <Link href="/woman" className="bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-8 py-3">
           SHOP NOW
         </Link>
       </div>
@@ -230,7 +230,7 @@ export default function CheckoutPage() {
 
   if (completed) {
     return (
-      <div className="pt-[56px] min-h-screen bg-white flex flex-col items-center justify-center px-4">
+      <div className="pt-[56px] min-h-screen bg-background flex flex-col items-center justify-center px-4">
         <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-6">
           <Check className="w-8 h-8 text-green-600" />
         </div>
@@ -245,11 +245,11 @@ export default function CheckoutPage() {
         </p>
         <div className="flex gap-4">
           {session?.user && (
-            <Link href="/orders" className="border border-black text-black text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-neutral-50 transition-colors">
+            <Link href="/orders" className="border border-brand text-ink text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-ivory transition-colors">
               MY ORDERS
             </Link>
           )}
-          <Link href="/" className="bg-black text-white text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-black/90 transition-colors">
+          <Link href="/" className="bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-brand-hover transition-colors">
             CONTINUE SHOPPING
           </Link>
         </div>
@@ -258,7 +258,7 @@ export default function CheckoutPage() {
   }
 
   return (
-    <div className="pt-[56px] min-h-screen bg-white">
+    <div className="pt-[56px] min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-4 md:px-8 py-8">
         {/* Back link */}
         <Link href="/cart" className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground mb-6">
@@ -273,7 +273,7 @@ export default function CheckoutPage() {
               <div className="flex items-center gap-2">
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium ${
-                    i <= step ? "bg-black text-white" : "bg-muted text-muted-foreground"
+                    i <= step ? "bg-brand text-ivory" : "bg-muted text-muted-foreground"
                   }`}
                 >
                   {i < step ? <Check className="w-4 h-4" /> : i + 1}
@@ -341,7 +341,7 @@ export default function CheckoutPage() {
                   <div className="space-y-2 sm:col-span-1">
                     <Label className="text-xs tracking-wider">DISTRICT / ZILLA</Label>
                     <select
-                      className="w-full border rounded-none p-2.5 text-xs bg-background focus:outline-none focus:border-black"
+                      className="w-full border rounded-none p-2.5 text-xs bg-background focus:outline-none focus:border-brand"
                       value={city}
                       onChange={(e) => {
                         setCity(e.target.value);
@@ -374,13 +374,13 @@ export default function CheckoutPage() {
                 {/* Shipping Fee Notice Badge */}
                 <div className="p-3 bg-muted/40 border border-border flex items-center justify-between text-xs rounded-sm">
                   <div className="flex items-center gap-2">
-                    <Truck className="w-4 h-4 text-black shrink-0" />
+                    <Truck className="w-4 h-4 text-ink shrink-0" />
                     <div>
                       <span className="font-semibold text-foreground">Delivery Charge: </span>
                       <span className="text-muted-foreground">{getShippingLocationLabel(city)}</span>
                     </div>
                   </div>
-                  <span className="font-bold font-sans text-black">{formatPrice(shippingCost)}</span>
+                  <span className="font-bold font-sans text-ink">{formatPrice(shippingCost)}</span>
                 </div>
 
                 <div className="space-y-2">
@@ -401,7 +401,7 @@ export default function CheckoutPage() {
                   </div>
                 )}
 
-                <button type="submit" className="w-full bg-black text-white text-xs font-medium tracking-[0.2em] py-4 hover:bg-black/90 transition-colors">
+                <button type="submit" className="w-full bg-brand text-ivory text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors">
                   CONTINUE TO PAYMENT
                 </button>
               </form>
@@ -502,7 +502,7 @@ export default function CheckoutPage() {
                   <button type="button" onClick={() => setStep(0)} className="flex-1 text-xs tracking-[0.2em] py-4 border border-border hover:border-foreground transition-colors">
                     BACK
                   </button>
-                  <button type="submit" className="flex-1 bg-black text-white text-xs font-medium tracking-[0.2em] py-4 hover:bg-black/90 transition-colors">
+                  <button type="submit" className="flex-1 bg-brand text-ivory text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors">
                     REVIEW ORDER
                   </button>
                 </div>
@@ -542,7 +542,7 @@ export default function CheckoutPage() {
                   <button
                     onClick={handlePlaceOrder}
                     disabled={loading}
-                    className="flex-1 bg-black text-white text-xs font-medium tracking-[0.2em] py-4 hover:bg-black/90 transition-colors disabled:opacity-50"
+                    className="flex-1 bg-brand text-ivory text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors disabled:opacity-50"
                   >
                     {loading ? "PLACING ORDER..." : "PLACE ORDER"}
                   </button>

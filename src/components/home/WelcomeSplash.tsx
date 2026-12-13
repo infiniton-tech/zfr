@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { Logo } from "@/components/shared/Logo";
 
 interface WelcomeSplashProps {
   preloadImages?: string[];
@@ -48,38 +49,34 @@ export function WelcomeSplash({ preloadImages }: WelcomeSplashProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] bg-neutral-950 text-white flex flex-col items-center justify-between py-16 px-6 select-none transition-opacity duration-500 ease-in-out ${
+      className={`fixed inset-0 z-[9999] bg-brand-fabric text-ivory flex flex-col items-center justify-between py-16 px-6 select-none transition-opacity duration-500 ease-in-out ${
         fadeOut ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
       {/* Top Subtitle */}
-      <div className="text-[10px] md:text-xs font-light tracking-[0.4em] uppercase text-neutral-400">
+      <div className="text-[10px] md:text-xs font-light tracking-[0.4em] uppercase text-ivory/60">
         DHAKA • EST. 2026
       </div>
 
       {/* Center: BIG ZFR Logo & Text */}
       <div className="flex flex-col items-center gap-6 text-center">
         <div className="relative">
-          <img
-            src="/logoo.png"
-            alt="ZFR"
-            className="h-32 sm:h-44 md:h-52 w-auto invert drop-shadow-[0_15px_35px_rgba(255,255,255,0.25)] animate-pulse"
-          />
+          <Logo className="h-14 sm:h-20 md:h-24 text-ivory drop-shadow-[0_15px_35px_rgba(246,241,231,0.2)] animate-pulse" />
         </div>
 
-        <div className="w-20 h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent my-1" />
+        <div className="w-20 h-[1px] bg-gradient-to-r from-transparent via-ivory/50 to-transparent my-1" />
 
-        <p className="text-xs md:text-sm font-light tracking-[0.4em] uppercase text-neutral-300">
-          High Fashion Menswear
+        <p className="text-xs md:text-sm font-light tracking-[0.4em] uppercase text-ivory/80">
+          From Bengal, For the World
         </p>
       </div>
 
       {/* Bottom Progress Indicator */}
       <div className="flex flex-col items-center gap-3">
-        <div className="w-40 h-[2px] bg-neutral-800 rounded-full overflow-hidden relative">
-          <div className="h-full bg-white rounded-full animate-pulse w-full" />
+        <div className="w-40 h-[2px] bg-ivory/15 rounded-full overflow-hidden relative">
+          <div className="h-full bg-ivory rounded-full animate-pulse w-full" />
         </div>
-        <span className="text-[9px] text-neutral-500 tracking-[0.25em] uppercase">
+        <span className="text-[9px] text-ivory/50 tracking-[0.25em] uppercase">
           Welcome to ZFR
         </span>
       </div>

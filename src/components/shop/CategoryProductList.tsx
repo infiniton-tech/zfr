@@ -122,7 +122,7 @@ export function CategoryProductList({
   const activeFiltersCount = selectedColors.length + selectedSizes.length + (sortBy !== "latest" ? 1 : 0);
 
   return (
-    <div className="pt-[56px] min-h-screen bg-white">
+    <div className="pt-[56px] min-h-screen bg-background">
       {/* Header Bar */}
       <div className="px-4 md:px-8 py-4 border-b border-border">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -166,13 +166,13 @@ export function CategoryProductList({
               onClick={() => setFilterOpen(!filterOpen)}
               className={cn(
                 "flex items-center gap-1.5 hover:text-foreground transition-colors py-1 px-2.5 border",
-                filterOpen || activeFiltersCount > 0 ? "border-black text-black bg-muted/20" : "border-transparent"
+                filterOpen || activeFiltersCount > 0 ? "border-brand text-ink bg-muted/20" : "border-transparent"
               )}
             >
               <SlidersHorizontal className="w-4 h-4" />
               <span>Filters</span>
               {activeFiltersCount > 0 && (
-                <span className="ml-1 bg-black text-white w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-semibold">
+                <span className="ml-1 bg-brand text-ivory w-4 h-4 rounded-full flex items-center justify-center text-[9px] font-semibold">
                   {activeFiltersCount}
                 </span>
               )}
@@ -199,8 +199,8 @@ export function CategoryProductList({
                     className={cn(
                       "px-3 py-1.5 text-xs border transition-colors",
                       sortBy === opt.value
-                        ? "bg-black text-white border-black"
-                        : "bg-white text-muted-foreground border-border hover:border-muted-foreground"
+                        ? "bg-brand text-ivory border-brand"
+                        : "bg-background text-muted-foreground border-border hover:border-muted-foreground"
                     )}
                   >
                     {opt.label}
@@ -223,8 +223,8 @@ export function CategoryProductList({
                         className={cn(
                           "w-9 h-9 flex items-center justify-center text-xs border transition-colors",
                           isSelected
-                            ? "bg-black text-white border-black font-semibold"
-                            : "bg-white text-muted-foreground border-border hover:border-muted-foreground"
+                            ? "bg-brand text-ivory border-brand font-semibold"
+                            : "bg-background text-muted-foreground border-border hover:border-muted-foreground"
                         )}
                       >
                         {size}
@@ -250,8 +250,8 @@ export function CategoryProductList({
                         className={cn(
                           "flex items-center gap-1.5 px-3 py-1.5 text-xs border transition-colors rounded-full",
                           isSelected
-                            ? "bg-black text-white border-black"
-                            : "bg-white text-muted-foreground border-border hover:border-muted-foreground"
+                            ? "bg-brand text-ivory border-brand"
+                            : "bg-background text-muted-foreground border-border hover:border-muted-foreground"
                         )}
                       >
                         <span className="w-2.5 h-2.5 rounded-full border border-black/10" style={{ backgroundColor: hex }} />
@@ -268,7 +268,7 @@ export function CategoryProductList({
               <div className="md:col-span-3 flex justify-end pt-2">
                 <button
                   onClick={handleReset}
-                  className="flex items-center gap-1 text-[10px] text-red-500 hover:text-red-700 transition-colors uppercase tracking-wider font-semibold"
+                  className="flex items-center gap-1 text-[10px] text-crimson hover:text-crimson/80 transition-colors uppercase tracking-wider font-semibold"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Clear All Filters
@@ -290,8 +290,8 @@ export function CategoryProductList({
                   href={`/${gender}/${cat.slug}`}
                   className={`shrink-0 px-4 py-2 text-[10px] font-medium tracking-wider border transition-colors ${
                     isActive
-                      ? "bg-black text-white border-black"
-                      : "bg-white text-foreground border-border hover:border-foreground"
+                      ? "bg-brand text-ivory border-brand"
+                      : "bg-background text-foreground border-border hover:border-foreground"
                   }`}
                 >
                   {cat.name.toUpperCase()}
@@ -310,7 +310,7 @@ export function CategoryProductList({
             {activeFiltersCount > 0 && (
               <button
                 onClick={handleReset}
-                className="mt-4 px-6 py-2 bg-black text-white text-[10px] font-medium tracking-widest hover:bg-black/90 transition-colors"
+                className="mt-4 px-6 py-2 bg-brand text-ivory text-[10px] font-medium tracking-widest hover:bg-brand-hover transition-colors"
               >
                 CLEAR ALL FILTERS
               </button>

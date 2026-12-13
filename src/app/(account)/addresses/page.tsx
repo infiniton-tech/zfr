@@ -114,7 +114,7 @@ export default function AddressesPage() {
       {!showForm && (
         <button
           onClick={() => setShowForm(true)}
-          className="mb-6 bg-black text-white text-xs font-medium tracking-[0.2em] px-6 py-3 hover:bg-black/90 transition-colors"
+          className="mb-6 bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-6 py-3 hover:bg-brand-hover transition-colors"
         >
           ADD NEW ADDRESS
         </button>
@@ -157,7 +157,7 @@ export default function AddressesPage() {
             <Label htmlFor="default" className="text-xs">Set as default address</Label>
           </div>
           <div className="flex gap-3">
-            <button type="submit" disabled={submitting} className="bg-black text-white text-xs font-medium tracking-[0.2em] px-6 py-3 hover:bg-black/90 transition-colors disabled:opacity-50">
+            <button type="submit" disabled={submitting} className="bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-6 py-3 hover:bg-brand-hover transition-colors disabled:opacity-50">
               {submitting ? "SAVING..." : "SAVE"}
             </button>
             <button type="button" onClick={() => setShowForm(false)} className="text-xs tracking-[0.2em] px-6 py-3 border border-border hover:border-foreground transition-colors">
@@ -180,7 +180,7 @@ export default function AddressesPage() {
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   {addr.isDefault && (
-                    <span className="bg-neutral-100 text-[10px] font-semibold px-2 py-0.5 tracking-wider uppercase">
+                    <span className="bg-muted text-[10px] font-semibold px-2 py-0.5 tracking-wider uppercase">
                       Default
                     </span>
                   )}

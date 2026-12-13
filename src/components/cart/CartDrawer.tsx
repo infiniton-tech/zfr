@@ -24,7 +24,7 @@ export function CartDrawer() {
       <SheetTrigger className="p-1 hover:opacity-70 transition-opacity relative" aria-label="Cart">
         <ShoppingBag className="w-5 h-5" />
         {mounted && count > 0 && (
-          <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-black text-white text-[9px] font-bold flex items-center justify-center rounded-full">
+          <span className="absolute -top-0.5 -right-0.5 w-4 h-4 bg-crimson text-ivory text-[9px] font-bold flex items-center justify-center rounded-full">
             {count}
           </span>
         )}
@@ -41,7 +41,7 @@ export function CartDrawer() {
             <Link
               href="/woman"
               onClick={() => setOpen(false)}
-              className="bg-black text-white text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-black/90 transition-colors"
+              className="bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-brand-hover transition-colors"
             >
               CONTINUE SHOPPING
             </Link>
@@ -98,7 +98,7 @@ export function CartDrawer() {
               <Link
                 href="/checkout"
                 onClick={() => setOpen(false)}
-                className="block w-full bg-black text-white text-center text-xs font-medium tracking-[0.2em] py-4 hover:bg-black/90 transition-colors"
+                className="block w-full bg-brand text-ivory text-center text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors"
               >
                 CHECKOUT
               </Link>

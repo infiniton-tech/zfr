@@ -157,8 +157,8 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
                 onClick={() => setActiveSlug(tab.slug)}
                 className={`snap-start px-5 py-2 rounded-full text-[11px] font-medium tracking-wider whitespace-nowrap transition-all duration-300 ${
                   isActive
-                    ? "bg-black text-white border border-black shadow-md shadow-black/10 scale-102 font-bold"
-                    : "bg-neutral-50 text-neutral-700 border border-neutral-200/80 hover:border-neutral-800 hover:text-black"
+                    ? "bg-brand text-ivory border border-brand shadow-md shadow-black/10 scale-102 font-bold"
+                    : "bg-ivory text-neutral-700 border border-border hover:border-brand hover:text-brand"
                 }`}
               >
                 {tab.name}
@@ -190,7 +190,7 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
   return (
     <>
       {/* MOBILE HOME PAGE */}
-      <div className="block md:hidden bg-white min-h-screen pb-20">
+      <div className="block md:hidden bg-background min-h-screen pb-20">
         {trendingAboveHero && <TrendingGrid initialCategories={trending} />}
         <HeroSlider heroes={heroes} compact />
         <CategoryPills isMobile />
@@ -199,7 +199,7 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
           <div className="mt-8 mb-12 flex justify-center px-4">
             <Link
               href={viewAllHref}
-              className="px-10 py-3.5 border border-neutral-200 text-xs font-semibold tracking-[0.2em] text-neutral-800 hover:border-black hover:text-black uppercase transition-colors rounded-sm"
+              className="px-10 py-3.5 border border-border text-xs font-semibold tracking-[0.2em] text-ink/85 hover:border-brand hover:text-brand uppercase transition-colors rounded-sm"
             >
               VIEW ALL
             </Link>
@@ -221,7 +221,7 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
           <div className="mt-10 mb-16 flex justify-center px-6 md:px-12">
             <Link
               href={viewAllHref}
-              className="px-10 py-3.5 border border-neutral-200 text-xs font-semibold tracking-[0.2em] text-neutral-800 hover:border-black hover:text-black uppercase transition-colors rounded-sm"
+              className="px-10 py-3.5 border border-border text-xs font-semibold tracking-[0.2em] text-ink/85 hover:border-brand hover:text-brand uppercase transition-colors rounded-sm"
             >
               VIEW ALL
             </Link>

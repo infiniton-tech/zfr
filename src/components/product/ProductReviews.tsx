@@ -120,8 +120,8 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
             <div className="space-y-4">
               {Array.from({ length: 2 }).map((_, i) => (
                 <div key={i} className="animate-pulse space-y-2">
-                  <div className="h-4 bg-gray-100 rounded w-1/4" />
-                  <div className="h-3 bg-gray-100 rounded w-full" />
+                  <div className="h-4 bg-muted rounded w-1/4" />
+                  <div className="h-3 bg-muted rounded w-full" />
                 </div>
               ))}
             </div>
@@ -201,7 +201,7 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
                   rows={4}
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  className="w-full text-xs p-3 border border-border rounded-none bg-background focus:outline-none focus:border-black resize-none"
+                  className="w-full text-xs p-3 border border-border rounded-none bg-background focus:outline-none focus:border-brand resize-none"
                   placeholder="Share your experience with this product..."
                   required
                 />
@@ -210,7 +210,7 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-black text-white text-xs font-medium tracking-[0.2em] py-3 hover:bg-black/90 transition-colors disabled:opacity-50"
+                className="w-full bg-brand text-ivory text-xs font-medium tracking-[0.2em] py-3 hover:bg-brand-hover transition-colors disabled:opacity-50"
               >
                 {submitting ? "SUBMITTING..." : "SUBMIT REVIEW"}
               </button>
@@ -223,7 +223,7 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
               </p>
               <a
                 href="/login"
-                className="inline-block mt-4 bg-black text-white text-xs font-medium tracking-[0.2em] px-6 py-2.5 hover:bg-black/90 transition-colors"
+                className="inline-block mt-4 bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-6 py-2.5 hover:bg-brand-hover transition-colors"
               >
                 LOG IN
               </a>

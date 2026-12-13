@@ -10,6 +10,7 @@ import { SearchModal } from "@/components/shared/SearchModal";
 import { CartDrawer } from "@/components/cart/CartDrawer";
 import { Sheet, SheetTrigger } from "@/components/ui/sheet";
 import { normalizeHref } from "@/lib/utils";
+import { Logo } from "@/components/shared/Logo";
 
 interface NavItem {
   _id: string;
@@ -103,8 +104,8 @@ export function Header() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           isTransparentBg
-            ? `bg-transparent border-none shadow-none ${useLightColors ? "text-white" : "text-black"}`
-            : "bg-white text-black shadow-sm border-b border-neutral-100"
+            ? `bg-transparent border-none shadow-none ${useLightColors ? "text-ivory" : "text-brand"}`
+            : "bg-ivory text-brand shadow-sm border-b border-border"
         }`}
       >
         {/* Mobile Header Layout */}
@@ -114,10 +115,10 @@ export function Header() {
             onClick={() => setSearchOpen(true)}
             className={`w-9 h-9 rounded-full transition-colors flex items-center justify-center focus:outline-none ${
               useLightColors
-                ? "bg-white/20 hover:bg-white/30 text-white"
+                ? "bg-ivory/20 hover:bg-ivory/30 text-ivory"
                 : isTransparentBg
-                  ? "bg-black/10 hover:bg-black/20 text-neutral-800"
-                  : "bg-neutral-100 hover:bg-neutral-200 text-neutral-800"
+                  ? "bg-black/10 hover:bg-black/20 text-brand"
+                  : "bg-muted hover:bg-border text-brand"
             }`}
             aria-label="Search"
           >
@@ -126,18 +127,14 @@ export function Header() {
 
           {/* Center: Logo */}
           <Link href="/" className="flex items-center justify-center" aria-label="ZFR home">
-            <img 
-              src={useLightColors ? "/logo-white-new.png" : "/logoo.png"} 
-              alt="ZFR" 
-              className="h-14 w-auto transition-all duration-300" 
-            />
+            <Logo className="h-[18px] transition-colors duration-300" />
           </Link>
 
           {/* Right: Hamburger Menu (opens SidebarNav sheet) */}
           <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
             <SheetTrigger
               className={`p-2 hover:opacity-75 transition-opacity focus:outline-none ${
-                useLightColors ? "text-white" : "text-neutral-800"
+                useLightColors ? "text-ivory" : "text-brand"
               }`}
               aria-label="Open menu"
             >
@@ -154,7 +151,7 @@ export function Header() {
             <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
               <SheetTrigger
                 className={`p-1 hover:opacity-70 transition-opacity ${
-                  useLightColors ? "text-white" : "text-black"
+                  useLightColors ? "text-ivory" : "text-brand"
                 }`}
                 aria-label="Open menu"
               >
@@ -164,7 +161,7 @@ export function Header() {
             </Sheet>
 
             <nav className={`hidden md:flex items-center gap-4 text-xs font-medium tracking-wider uppercase ${
-              useLightColors ? "text-white" : "text-black"
+              useLightColors ? "text-ivory" : "text-brand"
             }`}>
               {navItems.map((item) => (
                 <Link key={item._id} href={normalizeHref(item.href)} className="hover:opacity-70 transition-opacity">
@@ -177,16 +174,12 @@ export function Header() {
           {/* Center: Logo */}
           <Link href="/" className="absolute left-1/2 -translate-x-1/2" aria-label="ZFR home">
             <h1>
-              <img
-                src={useLightColors ? "/logo-white-new.png" : "/logoo.png"}
-                alt="ZFR"
-                className="h-16 w-auto transition-all duration-300"
-              />
+              <Logo className="h-5 transition-colors duration-300" />
             </h1>
           </Link>
 
           {/* Right: Icons */}
-          <div className={`flex items-center gap-3 ${useLightColors ? "text-white" : "text-black"}`}>
+          <div className={`flex items-center gap-3 ${useLightColors ? "text-ivory" : "text-brand"}`}>
             <button onClick={() => setSearchOpen(true)} className="p-1 hover:opacity-70 transition-opacity" aria-label="Search">
               <Search className="w-5 h-5" />
             </button>

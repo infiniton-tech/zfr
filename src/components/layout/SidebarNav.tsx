@@ -162,8 +162,8 @@ export function SidebarNav({ onClose }: SidebarNavProps) {
                 }}
                 className={`pb-0.5 border-b-2 whitespace-nowrap transition-colors ${
                   isActive
-                    ? "border-black text-black font-bold"
-                    : "border-transparent text-muted-foreground hover:text-black"
+                    ? "border-brand text-ink font-bold"
+                    : "border-transparent text-muted-foreground hover:text-brand"
                 }`}
               >
                 {t.label}
@@ -192,13 +192,13 @@ export function SidebarNav({ onClose }: SidebarNavProps) {
                     <Link
                       href={categoryUrl}
                       onClick={onClose}
-                      className="text-sm font-medium tracking-wide text-foreground hover:text-black uppercase flex-1"
+                      className="text-sm font-medium tracking-wide text-foreground hover:text-brand uppercase flex-1"
                     >
                       {cat.name}
                     </Link>
                     <button
                       onClick={() => openSubmenu(cat)}
-                      className="p-1 text-muted-foreground hover:text-black"
+                      className="p-1 text-muted-foreground hover:text-brand"
                       aria-label={`View subcategories for ${cat.name}`}
                     >
                       <ChevronRight className="w-4 h-4" />
@@ -213,7 +213,7 @@ export function SidebarNav({ onClose }: SidebarNavProps) {
                   <Link
                     href={normalizeHref(activeTab.href)}
                     onClick={onClose}
-                    className="inline-block px-4 py-2 bg-black text-white text-xs rounded font-medium"
+                    className="inline-block px-4 py-2 bg-brand text-ivory text-xs rounded font-medium"
                   >
                     View {activeTab.label} Page
                   </Link>
@@ -224,7 +224,7 @@ export function SidebarNav({ onClose }: SidebarNavProps) {
 
           {/* Submenu Overlay */}
           {subMenuOpen && (
-            <div className="absolute inset-0 bg-white z-10 animate-in slide-in-from-right duration-300 min-h-full">
+            <div className="absolute inset-0 bg-background z-10 animate-in slide-in-from-right duration-300 min-h-full">
               <div className="flex items-center px-4 h-[56px] border-b border-border">
                 <button
                   onClick={() => setSubMenuOpen(false)}
@@ -242,7 +242,7 @@ export function SidebarNav({ onClose }: SidebarNavProps) {
                   <Link
                     href={normalizeHref(`/${activeCategory.gender || activeGender}/${activeCategory.slug}`)}
                     onClick={onClose}
-                    className="text-[10px] text-black font-semibold underline uppercase"
+                    className="text-[10px] text-ink font-semibold underline uppercase"
                   >
                     View All
                   </Link>

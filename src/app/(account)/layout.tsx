@@ -9,7 +9,7 @@ const ACCOUNT_NAV = [
 
 export default function AccountLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="pt-[56px] min-h-screen bg-white">
+    <div className="pt-[56px] min-h-screen bg-background">
       <div className="px-4 md:px-8 py-8 max-w-6xl mx-auto">
         <h1 className="text-lg font-medium tracking-wide mb-8">MY ACCOUNT</h1>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">

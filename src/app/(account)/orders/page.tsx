@@ -85,7 +85,7 @@ export default function OrdersPage() {
                 </div>
                 <div>
                   <p className="text-xs text-muted-foreground uppercase tracking-wider mb-0.5">Status</p>
-                  <Badge variant="outline" className={statusColors[order.status] || "bg-gray-100 text-gray-800"}>
+                  <Badge variant="outline" className={statusColors[order.status] || "bg-muted text-gray-800"}>
                     {order.status.toUpperCase()}
                   </Badge>
                 </div>

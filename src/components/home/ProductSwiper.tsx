@@ -75,7 +75,7 @@ export function ProductSwiper({ products }: ProductSwiperProps) {
             <span className="text-[10px] tracking-[0.3em] font-semibold text-neutral-400 uppercase block">
               Discover More
             </span>
-            <h2 className="text-xl md:text-2xl font-bold tracking-tight text-black uppercase">
+            <h2 className="text-xl md:text-2xl font-bold tracking-tight text-ink uppercase">
               RECOMMENDED FOR YOU
             </h2>
           </div>
@@ -85,18 +85,18 @@ export function ProductSwiper({ products }: ProductSwiperProps) {
             <button
               onClick={() => handleScroll("left")}
               disabled={!canScrollLeft}
-              className={`w-9 h-9 rounded-full border border-border flex items-center justify-center transition-all bg-white hover:bg-neutral-50 active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer`}
+              className={`w-9 h-9 rounded-full border border-border flex items-center justify-center transition-all bg-background hover:bg-ivory active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer`}
               aria-label="Previous Products"
             >
-              <ChevronLeft className="w-4 h-4 text-black" />
+              <ChevronLeft className="w-4 h-4 text-ink" />
             </button>
             <button
               onClick={() => handleScroll("right")}
               disabled={!canScrollRight}
-              className={`w-9 h-9 rounded-full border border-border flex items-center justify-center transition-all bg-white hover:bg-neutral-50 active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer`}
+              className={`w-9 h-9 rounded-full border border-border flex items-center justify-center transition-all bg-background hover:bg-ivory active:scale-95 disabled:opacity-30 disabled:pointer-events-none cursor-pointer`}
               aria-label="Next Products"
             >
-              <ChevronRight className="w-4 h-4 text-black" />
+              <ChevronRight className="w-4 h-4 text-ink" />
             </button>
           </div>
         </div>
@@ -117,7 +117,7 @@ export function ProductSwiper({ products }: ProductSwiperProps) {
               >
                 <Link href={productUrl} className="block space-y-3">
                   {/* Image container */}
-                  <div className="relative aspect-[3/4] w-full bg-neutral-100 overflow-hidden border border-border/40 rounded-sm">
+                  <div className="relative aspect-[3/4] w-full bg-muted overflow-hidden border border-border/40 rounded-sm">
                     {firstImage ? (
                       <Image
                         src={firstImage}
@@ -134,7 +134,7 @@ export function ProductSwiper({ products }: ProductSwiperProps) {
                     
                     {/* Hover look details indicator */}
                     <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-start p-4">
-                      <span className="bg-white text-black text-[10px] font-semibold tracking-wider px-3 py-1.5 rounded-sm shadow-sm flex items-center gap-1 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 delay-75">
+                      <span className="bg-ivory text-brand text-[10px] font-semibold tracking-wider px-3 py-1.5 rounded-sm shadow-sm flex items-center gap-1 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 delay-75">
                         VIEW PRODUCT
                         <ArrowRight className="w-3 h-3" />
                       </span>
@@ -143,12 +143,12 @@ export function ProductSwiper({ products }: ProductSwiperProps) {
 
                   {/* Info details */}
                   <div className="space-y-1 text-left px-1">
-                    <h3 className="text-xs font-semibold text-neutral-800 tracking-wide truncate group-hover:text-black transition-colors">
+                    <h3 className="text-xs font-semibold text-ink/85 tracking-wide truncate group-hover:text-brand transition-colors">
                       {product.name}
                     </h3>
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-mono text-neutral-400 text-[10px]">{product.sku}</span>
-                      <span className="font-bold text-black">{formatPrice(product.price)}</span>
+                      <span className="font-bold text-ink">{formatPrice(product.price)}</span>
                     </div>
                   </div>
                 </Link>
