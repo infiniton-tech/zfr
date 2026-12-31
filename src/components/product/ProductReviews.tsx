@@ -91,7 +91,7 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
   return (
     <div className="mt-12 pt-10 border-t border-border space-y-8">
       <div>
-        <h2 className="text-sm font-medium tracking-[0.1em] uppercase mb-1">REVIEWS & RATINGS</h2>
+        <h2 className="text-lg text-sage mb-1">Reviews & ratings</h2>
         <div className="flex items-center gap-4 mt-3">
           <div className="flex items-center gap-1 text-yellow-500">
             {Array.from({ length: 5 }).map((_, i) => (
@@ -99,7 +99,7 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
                 key={i}
                 className={cn(
                   "w-5 h-5",
-                  i < Math.round(Number(averageRating)) ? "fill-current" : "text-gray-300"
+                  i < Math.round(Number(averageRating)) ? "fill-current" : "text-muted-foreground/40"
                 )}
               />
             ))}
@@ -113,7 +113,7 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
         {/* Reviews list */}
         <div className="space-y-6">
           <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-            CUSTOMER REVIEWS
+            Customer reviews
           </h3>
 
           {loading ? (
@@ -146,7 +146,7 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
                         key={i}
                         className={cn(
                           "w-3.5 h-3.5",
-                          i < review.rating ? "fill-current" : "text-gray-200"
+                          i < review.rating ? "fill-current" : "text-muted-foreground/40"
                         )}
                       />
                     ))}
@@ -161,13 +161,13 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
         {/* Submit review */}
         <div>
           <h3 className="text-xs font-semibold tracking-wider text-muted-foreground uppercase mb-4">
-            WRITE A REVIEW
+            Write a review
           </h3>
 
           {session?.user ? (
-            <form onSubmit={handleSubmit} className="space-y-4 border border-border p-6 bg-muted/10">
+            <form onSubmit={handleSubmit} className="space-y-4 border border-border p-6 bg-muted/10 rounded-2xl">
               <div className="space-y-2">
-                <label className="text-xs tracking-wider block">YOUR RATING</label>
+                <label className="text-xs tracking-wider block">Your rating</label>
                 <div className="flex items-center gap-1">
                   {Array.from({ length: 5 }).map((_, i) => {
                     const ratingValue = i + 1;
@@ -185,7 +185,7 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
                             "w-6 h-6 transition-colors",
                             ratingValue <= (hoverRating ?? rating)
                               ? "fill-current"
-                              : "text-gray-300"
+                              : "text-muted-foreground/40"
                           )}
                         />
                       </button>
@@ -195,13 +195,13 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="comment" className="text-xs tracking-wider block">YOUR COMMENT</label>
+                <label htmlFor="comment" className="text-xs tracking-wider block">Your comment</label>
                 <textarea
                   id="comment"
                   rows={4}
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
-                  className="w-full text-xs p-3 border border-border rounded-none bg-background focus:outline-none focus:border-brand resize-none"
+                  className="w-full text-xs p-3 border border-border h-11 rounded-xl bg-background focus:outline-none focus:border-link resize-none"
                   placeholder="Share your experience with this product..."
                   required
                 />
@@ -210,22 +210,22 @@ export function ProductReviews({ productId }: ProductReviewsProps) {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full bg-brand text-ivory text-xs font-medium tracking-[0.2em] py-3 hover:bg-brand-hover transition-colors disabled:opacity-50"
+                className="w-full bg-brand text-ivory text-sm font-medium py-3 hover:bg-brand-hover transition-colors disabled:opacity-50 rounded-lg"
               >
                 {submitting ? "SUBMITTING..." : "SUBMIT REVIEW"}
               </button>
             </form>
           ) : (
-            <div className="border border-border p-6 text-center bg-muted/5">
+            <div className="border border-border p-6 text-center bg-muted/5 rounded-2xl">
               <AlertCircle className="w-6 h-6 mx-auto mb-2 text-muted-foreground" />
               <p className="text-xs text-muted-foreground">
                 You must be logged in to write a review.
               </p>
               <a
                 href="/login"
-                className="inline-block mt-4 bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-6 py-2.5 hover:bg-brand-hover transition-colors"
+                className="inline-block mt-4 bg-brand text-ivory text-sm font-medium px-6 py-2.5 hover:bg-brand-hover transition-colors rounded-lg"
               >
-                LOG IN
+                Log in
               </a>
             </div>
           )}

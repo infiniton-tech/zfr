@@ -109,41 +109,41 @@ export default function AddressesPage() {
 
   return (
     <div>
-      <h2 className="text-sm font-medium tracking-wide mb-6">MY ADDRESSES</h2>
+      <h2 className="text-base font-medium mb-6">My addresses</h2>
       
       {!showForm && (
         <button
           onClick={() => setShowForm(true)}
-          className="mb-6 bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-6 py-3 hover:bg-brand-hover transition-colors"
+          className="mb-6 bg-brand text-ivory text-sm font-medium px-6 py-3 hover:bg-brand-hover transition-colors rounded-lg"
         >
-          ADD NEW ADDRESS
+          Add new address
         </button>
       )}
 
       {showForm && (
-        <form className="space-y-4 max-w-md border border-border p-6 mb-6" onSubmit={handleSubmit}>
+        <form className="space-y-4 max-w-md border border-border p-6 mb-6 rounded-2xl" onSubmit={handleSubmit}>
           <div className="space-y-2">
-            <Label htmlFor="street" className="text-xs tracking-wider">STREET</Label>
-            <Input id="street" value={street} onChange={(e) => setStreet(e.target.value)} className="rounded-none" required />
+            <Label htmlFor="street" className="text-xs tracking-wider">Street</Label>
+            <Input id="street" value={street} onChange={(e) => setStreet(e.target.value)} className="h-11 rounded-xl" required />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="city" className="text-xs tracking-wider">CITY</Label>
-              <Input id="city" value={city} onChange={(e) => setCity(e.target.value)} className="rounded-none" required />
+              <Label htmlFor="city" className="text-xs tracking-wider">City</Label>
+              <Input id="city" value={city} onChange={(e) => setCity(e.target.value)} className="h-11 rounded-xl" required />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="state" className="text-xs tracking-wider">STATE</Label>
-              <Input id="state" value={state} onChange={(e) => setState(e.target.value)} className="rounded-none" required />
+              <Label htmlFor="state" className="text-xs tracking-wider">State</Label>
+              <Input id="state" value={state} onChange={(e) => setState(e.target.value)} className="h-11 rounded-xl" required />
             </div>
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="zip" className="text-xs tracking-wider">ZIP CODE</Label>
-              <Input id="zip" value={zip} onChange={(e) => setZip(e.target.value)} className="rounded-none" required />
+              <Label htmlFor="zip" className="text-xs tracking-wider">Zip code</Label>
+              <Input id="zip" value={zip} onChange={(e) => setZip(e.target.value)} className="h-11 rounded-xl" required />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="country" className="text-xs tracking-wider">COUNTRY</Label>
-              <Input id="country" value={country} onChange={(e) => setCountry(e.target.value)} className="rounded-none" required />
+              <Label htmlFor="country" className="text-xs tracking-wider">Country</Label>
+              <Input id="country" value={country} onChange={(e) => setCountry(e.target.value)} className="h-11 rounded-xl" required />
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -157,11 +157,11 @@ export default function AddressesPage() {
             <Label htmlFor="default" className="text-xs">Set as default address</Label>
           </div>
           <div className="flex gap-3">
-            <button type="submit" disabled={submitting} className="bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-6 py-3 hover:bg-brand-hover transition-colors disabled:opacity-50">
+            <button type="submit" disabled={submitting} className="bg-brand text-ivory text-sm font-medium px-6 py-3 hover:bg-brand-hover transition-colors disabled:opacity-50 rounded-lg">
               {submitting ? "SAVING..." : "SAVE"}
             </button>
-            <button type="button" onClick={() => setShowForm(false)} className="text-xs tracking-[0.2em] px-6 py-3 border border-border hover:border-foreground transition-colors">
-              CANCEL
+            <button type="button" onClick={() => setShowForm(false)} className="text-sm px-6 py-3 border border-border hover:border-foreground transition-colors rounded-lg">
+              Cancel
             </button>
           </div>
         </form>
@@ -170,13 +170,13 @@ export default function AddressesPage() {
       {loading ? (
         <div className="text-sm text-muted-foreground">Loading addresses...</div>
       ) : addresses.length === 0 ? (
-        <div className="border border-border p-6 text-center">
+        <div className="border border-border p-6 text-center rounded-2xl">
           <p className="text-sm text-muted-foreground">No addresses saved yet.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {addresses.map((addr) => (
-            <div key={addr._id} className="border border-border p-6 relative flex flex-col justify-between">
+            <div key={addr._id} className="border border-border p-6 relative flex flex-col justify-between rounded-2xl">
               <div>
                 <div className="flex items-center gap-2 mb-2">
                   {addr.isDefault && (
@@ -194,7 +194,7 @@ export default function AddressesPage() {
               <div className="mt-4 flex justify-end">
                 <button
                   onClick={() => handleDelete(addr._id)}
-                  className="text-muted-foreground hover:text-red-600 transition-colors p-1"
+                  className="text-muted-foreground hover:text-danger transition-colors p-1"
                   title="Delete address"
                 >
                   <Trash2 className="w-4 h-4" />

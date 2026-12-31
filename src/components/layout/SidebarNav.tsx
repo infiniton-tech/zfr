@@ -162,8 +162,8 @@ export function SidebarNav({ onClose }: SidebarNavProps) {
                 }}
                 className={`pb-0.5 border-b-2 whitespace-nowrap transition-colors ${
                   isActive
-                    ? "border-brand text-ink font-bold"
-                    : "border-transparent text-muted-foreground hover:text-brand"
+                    ? "border-link text-ink font-bold"
+                    : "border-transparent text-muted-foreground hover:text-link"
                 }`}
               >
                 {t.label}
@@ -192,13 +192,13 @@ export function SidebarNav({ onClose }: SidebarNavProps) {
                     <Link
                       href={categoryUrl}
                       onClick={onClose}
-                      className="text-sm font-medium tracking-wide text-foreground hover:text-brand uppercase flex-1"
+                      className="text-sm font-medium tracking-wide text-foreground hover:text-link uppercase flex-1"
                     >
                       {cat.name}
                     </Link>
                     <button
                       onClick={() => openSubmenu(cat)}
-                      className="p-1 text-muted-foreground hover:text-brand"
+                      className="p-1 text-muted-foreground hover:text-link"
                       aria-label={`View subcategories for ${cat.name}`}
                     >
                       <ChevronRight className="w-4 h-4" />

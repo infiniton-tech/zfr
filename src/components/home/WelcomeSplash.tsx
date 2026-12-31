@@ -1,47 +1,50 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Logo } from "@/components/shared/Logo";
+import { LogoLoader } from "@/components/shared/LogoLoader";
 
 interface WelcomeSplashProps {
   preloadImages?: string[];
 }
 
+const SEEN_KEY = "zfr-welcome-seen";
+// Long enough for the logo to fill and be seen, short enough not to hold anyone up
+const FILL_MS = 1400;
+const EXIT_MS = 600;
+
 export function WelcomeSplash({ preloadImages }: WelcomeSplashProps) {
   const [visible, setVisible] = useState(true);
-  const [fadeOut, setFadeOut] = useState(false);
+  const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    // Preload key images in background
-    if (preloadImages && preloadImages.length > 0) {
-      preloadImages.forEach((src) => {
-        if (!src) return;
-        const img = new globalThis.Image();
-        img.src = src;
-      });
+    // Preload key images in the background while the intro plays
+    preloadImages?.forEach((src) => {
+      if (!src) return;
+      const img = new globalThis.Image();
+      img.src = src;
+    });
+
+    window.scrollTo(0, 0);
+
+    // Only play once per browser session — repeat visits go straight in
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(SEEN_KEY) === "1";
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch {
+      seen = false;
     }
-
-    // Force scroll to top on mount
-    if (typeof window !== "undefined") {
-      window.scrollTo(0, 0);
-    }
-
-    // Start fade-out after 1 second
-    const exitTimer = setTimeout(() => {
-      setFadeOut(true);
-    }, 1000);
-
-    // Unmount after fade-out finishes (1.5s total)
-    const unmountTimer = setTimeout(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (seen || reduced) {
       setVisible(false);
-      if (typeof window !== "undefined") {
-        window.scrollTo(0, 0);
-      }
-    }, 1500);
+      return;
+    }
 
+    const leaveTimer = setTimeout(() => setLeaving(true), FILL_MS + 200);
+    const doneTimer = setTimeout(() => setVisible(false), FILL_MS + 200 + EXIT_MS);
     return () => {
-      clearTimeout(exitTimer);
-      clearTimeout(unmountTimer);
+      clearTimeout(leaveTimer);
+      clearTimeout(doneTimer);
     };
   }, [preloadImages]);
 
@@ -49,37 +52,19 @@ export function WelcomeSplash({ preloadImages }: WelcomeSplashProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-[9999] bg-brand-fabric text-ivory flex flex-col items-center justify-between py-16 px-6 select-none transition-opacity duration-500 ease-in-out ${
-        fadeOut ? "opacity-0 pointer-events-none" : "opacity-100"
+      aria-hidden
+      className={`zfr-intro fixed inset-0 z-[9999] bg-brand-fabric text-ivory flex flex-col items-center justify-center px-6 select-none ${
+        leaving ? "zfr-intro-leave" : ""
       }`}
     >
-      {/* Top Subtitle */}
-      <div className="text-[10px] md:text-xs font-light tracking-[0.4em] uppercase text-ivory/60">
-        DHAKA • EST. 2026
-      </div>
+      <LogoLoader className="h-20 sm:h-24 md:h-28" />
 
-      {/* Center: BIG ZFR Logo & Text */}
-      <div className="flex flex-col items-center gap-6 text-center">
-        <div className="relative">
-          <Logo className="h-14 sm:h-20 md:h-24 text-ivory drop-shadow-[0_15px_35px_rgba(246,241,231,0.2)] animate-pulse" />
-        </div>
+      <p className="zfr-intro-meta absolute bottom-10 inset-x-0 text-center text-[10px] sm:text-xs tracking-[0.4em] uppercase text-sage">
+        From Bengal, for the world
+      </p>
 
-        <div className="w-20 h-[1px] bg-gradient-to-r from-transparent via-ivory/50 to-transparent my-1" />
-
-        <p className="text-xs md:text-sm font-light tracking-[0.4em] uppercase text-ivory/80">
-          From Bengal, For the World
-        </p>
-      </div>
-
-      {/* Bottom Progress Indicator */}
-      <div className="flex flex-col items-center gap-3">
-        <div className="w-40 h-[2px] bg-ivory/15 rounded-full overflow-hidden relative">
-          <div className="h-full bg-ivory rounded-full animate-pulse w-full" />
-        </div>
-        <span className="text-[9px] text-ivory/50 tracking-[0.25em] uppercase">
-          Welcome to ZFR
-        </span>
-      </div>
+      {/* Red accent that sweeps past as the curtain lifts */}
+      <div className="absolute inset-x-0 bottom-0 h-1 bg-brand" />
     </div>
   );
 }

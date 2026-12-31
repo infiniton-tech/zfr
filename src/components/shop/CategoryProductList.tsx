@@ -127,7 +127,7 @@ export function CategoryProductList({
       <div className="px-4 md:px-8 py-4 border-b border-border">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h1 className="text-sm font-medium tracking-[0.1em] uppercase">
+            <h1 className="text-lg text-sage">
               {categoryName}
               <span className="text-xs text-muted-foreground font-normal normal-case ml-2">
                 ({filteredProducts.length} {filteredProducts.length === 1 ? "item" : "items"})
@@ -166,7 +166,7 @@ export function CategoryProductList({
               onClick={() => setFilterOpen(!filterOpen)}
               className={cn(
                 "flex items-center gap-1.5 hover:text-foreground transition-colors py-1 px-2.5 border",
-                filterOpen || activeFiltersCount > 0 ? "border-brand text-ink bg-muted/20" : "border-transparent"
+                filterOpen || activeFiltersCount > 0 ? "border-link text-ink bg-muted/20" : "border-transparent"
               )}
             >
               <SlidersHorizontal className="w-4 h-4" />
@@ -197,10 +197,10 @@ export function CategoryProductList({
                     key={opt.value}
                     onClick={() => setSortBy(opt.value)}
                     className={cn(
-                      "px-3 py-1.5 text-xs border transition-colors",
+                      "px-3 py-1.5 rounded-full text-xs border transition-colors",
                       sortBy === opt.value
                         ? "bg-brand text-ivory border-brand"
-                        : "bg-background text-muted-foreground border-border hover:border-muted-foreground"
+                        : "bg-secondary text-foreground border-transparent hover:border-sage"
                     )}
                   >
                     {opt.label}
@@ -221,10 +221,10 @@ export function CategoryProductList({
                         key={size}
                         onClick={() => handleSizeToggle(size)}
                         className={cn(
-                          "w-9 h-9 flex items-center justify-center text-xs border transition-colors",
+                          "w-9 h-9 rounded-lg flex items-center justify-center text-xs border transition-colors",
                           isSelected
                             ? "bg-brand text-ivory border-brand font-semibold"
-                            : "bg-background text-muted-foreground border-border hover:border-muted-foreground"
+                            : "bg-secondary text-foreground border-transparent hover:border-sage"
                         )}
                       >
                         {size}
@@ -251,7 +251,7 @@ export function CategoryProductList({
                           "flex items-center gap-1.5 px-3 py-1.5 text-xs border transition-colors rounded-full",
                           isSelected
                             ? "bg-brand text-ivory border-brand"
-                            : "bg-background text-muted-foreground border-border hover:border-muted-foreground"
+                            : "bg-secondary text-foreground border-transparent hover:border-sage"
                         )}
                       >
                         <span className="w-2.5 h-2.5 rounded-full border border-black/10" style={{ backgroundColor: hex }} />
@@ -268,7 +268,7 @@ export function CategoryProductList({
               <div className="md:col-span-3 flex justify-end pt-2">
                 <button
                   onClick={handleReset}
-                  className="flex items-center gap-1 text-[10px] text-crimson hover:text-crimson/80 transition-colors uppercase tracking-wider font-semibold"
+                  className="flex items-center gap-1 text-[10px] text-danger hover:text-crimson/80 transition-colors uppercase tracking-wider font-semibold"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   Clear All Filters
@@ -288,13 +288,13 @@ export function CategoryProductList({
                 <Link
                   key={cat._id}
                   href={`/${gender}/${cat.slug}`}
-                  className={`shrink-0 px-4 py-2 text-[10px] font-medium tracking-wider border transition-colors ${
+                  className={`shrink-0 px-4 py-2 rounded-full text-xs font-medium border transition-colors ${
                     isActive
                       ? "bg-brand text-ivory border-brand"
-                      : "bg-background text-foreground border-border hover:border-foreground"
+                      : "bg-secondary text-foreground border-transparent hover:border-sage"
                   }`}
                 >
-                  {cat.name.toUpperCase()}
+                  {cat.name}
                 </Link>
               );
             })}
@@ -310,16 +310,16 @@ export function CategoryProductList({
             {activeFiltersCount > 0 && (
               <button
                 onClick={handleReset}
-                className="mt-4 px-6 py-2 bg-brand text-ivory text-[10px] font-medium tracking-widest hover:bg-brand-hover transition-colors"
+                className="mt-4 px-6 py-2 bg-brand text-ivory text-[10px] font-medium tracking-widest hover:bg-brand-hover transition-colors rounded-lg"
               >
-                CLEAR ALL FILTERS
+                Clear all filters
               </button>
             )}
           </div>
         ) : (
           <>
             <div className={cn(
-              "grid gap-x-4 gap-y-10 transition-all duration-300",
+              "grid gap-3 md:gap-5 transition-all duration-300",
               cols === 1 
                 ? "grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3" 
                 : "grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4"
@@ -333,8 +333,8 @@ export function CategoryProductList({
             </div>
             {filteredProducts.length > 24 && (
               <div className="flex justify-center mt-12">
-                <button className="px-8 py-3 border border-foreground text-xs tracking-[0.2em] hover:bg-foreground hover:text-background transition-colors">
-                  LOAD MORE
+                <button className="px-8 py-3 border border-foreground text-sm hover:bg-foreground hover:text-background transition-colors rounded-lg">
+                  Load more
                 </button>
               </div>
             )}

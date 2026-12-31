@@ -9,7 +9,7 @@ export default function ShopLoading() {
       {/* Main container with padding to avoid layout shift below Header */}
       <div className="pt-[56px] px-4 md:px-8 py-6 md:py-10 space-y-12">
         {/* Hero Banner Skeleton */}
-        <div className="relative aspect-[16/9] md:aspect-[21/9] w-full bg-muted animate-pulse flex items-center justify-center">
+        <div className="relative aspect-[16/9] md:aspect-[21/9] w-full bg-muted animate-pulse flex items-center justify-center rounded-xl">
           <div className="text-center space-y-3">
             <div className="h-6 w-32 bg-border mx-auto rounded animate-pulse" />
             <div className="h-4 w-48 bg-border mx-auto rounded animate-pulse" />

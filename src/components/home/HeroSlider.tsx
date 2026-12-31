@@ -57,11 +57,34 @@ export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroS
     setPaused(false);
   };
 
-  if (count === 0) return null;
+  // No hero configured in the admin yet — show the brand panel
+  if (count === 0) {
+    return (
+      <div className={compact ? "px-4 pt-4" : "px-6 md:px-12 pt-6"}>
+        <div className="relative overflow-hidden rounded-2xl bg-green-deep px-6 py-12 md:py-20 text-center">
+          <div
+            aria-hidden
+            className="absolute -right-10 -top-12 md:right-[12%] md:-top-16 w-44 h-44 md:w-72 md:h-72 rounded-full bg-brand/80"
+          />
+          <div className="relative">
+            <h2 className="font-serif text-3xl md:text-5xl text-ivory">From Bengal for the world</h2>
+            <p className="mt-3 text-sm md:text-base text-sage">Premium menswear, made in Bangladesh</p>
+            <Link
+              href="/man"
+              className="mt-6 inline-block bg-brand hover:bg-brand-hover text-ivory text-lg px-7 py-3 rounded-xl transition-colors"
+            >
+              Shop now
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
+    <div className={compact ? "px-4 pt-4" : "px-6 md:px-12 pt-6"}>
     <div
-      className={`relative w-full overflow-hidden ${compact ? "aspect-[4/5] sm:aspect-[3/4] min-h-[440px] max-h-[600px] bg-brand-deep" : "h-screen"}`}
+      className={`relative w-full overflow-hidden rounded-2xl bg-green-deep ${compact ? "aspect-[4/5] sm:aspect-[3/4] min-h-[400px] max-h-[560px]" : "h-[calc(100vh-140px)] min-h-[420px]"}`}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onTouchStart={handleTouchStart}
@@ -88,16 +111,16 @@ export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroS
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20 pointer-events-none" />
                 <div className="absolute inset-x-0 bottom-0 pb-10 flex flex-col items-center text-ivory text-center px-6">
-                  <h2 className="text-xl font-semibold tracking-[0.2em] drop-shadow-md uppercase text-ivory mb-1">
+                  <h2 className="text-2xl drop-shadow-md text-ivory mb-1">
                     {hero.title}
                   </h2>
                   {hero.subtitle && (
-                    <p className="text-xs font-light text-white/90 tracking-wider mb-3 line-clamp-2 max-w-xs">
+                    <p className="text-sm text-white/90 mb-4 line-clamp-2 max-w-xs">
                       {hero.subtitle}
                     </p>
                   )}
                   {hero.ctaText && (
-                    <span className="inline-block bg-ivory text-brand text-[11px] font-bold tracking-[0.2em] px-6 py-2.5 rounded-sm shadow-lg uppercase transition-all active:scale-95">
+                    <span className="inline-block bg-brand text-ivory text-base px-6 py-2.5 rounded-xl shadow-lg transition-all active:scale-95">
                       {hero.ctaText}
                     </span>
                   )}
@@ -141,13 +164,13 @@ export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroS
           )}
 
           {/* Dots */}
-          <div className={`absolute inset-x-0 z-20 flex items-center justify-center gap-2 ${compact ? "bottom-2" : "bottom-6"}`}>
+          <div className={`absolute inset-x-0 z-20 flex items-center justify-center gap-2 ${compact ? "bottom-3" : "bottom-6"}`}>
             {heroes.map((_, i) => (
               <button
                 key={i}
                 onClick={() => goTo(i)}
                 className={`rounded-full transition-all duration-300 ${
-                  i === index ? "w-6 h-1.5 bg-background" : "w-1.5 h-1.5 bg-ivory/50 hover:bg-ivory/80"
+                  i === index ? "w-6 h-1.5 bg-ivory" : "w-1.5 h-1.5 bg-ivory/50 hover:bg-ivory/80"
                 }`}
                 aria-label={`Go to slide ${i + 1}`}
               />
@@ -155,6 +178,7 @@ export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroS
           </div>
         </>
       )}
+    </div>
     </div>
   );
 }

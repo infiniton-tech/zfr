@@ -56,7 +56,7 @@ export function TrendingGrid({ initialCategories }: { initialCategories?: Trendi
         if (json.data && json.data.length > 0) {
           const mapped = json.data.map(
             (item: { name: string; ctaLink: string; image: string }) => ({
-              name: item.name.toUpperCase(),
+              name: item.name,
               slug: item.ctaLink.replace(/^\//, ""),
               image: item.image,
             })
@@ -81,10 +81,10 @@ export function TrendingGrid({ initialCategories }: { initialCategories?: Trendi
       {/* Section Header */}
       <div className="px-4 md:px-12 mb-6 flex items-center justify-between">
         <div>
-          <h2 className="text-sm md:text-base font-bold tracking-[0.2em] text-ink uppercase">
-            TRENDING CATEGORIES
+          <h2 className="text-lg md:text-xl text-sage">
+            Trending categories
           </h2>
-          <p className="text-[11px] text-neutral-500 tracking-wider mt-0.5">
+          <p className="text-xs text-muted-foreground mt-0.5">
             Explore our full range of luxury menswear
           </p>
         </div>
@@ -95,7 +95,7 @@ export function TrendingGrid({ initialCategories }: { initialCategories?: Trendi
             <button
               onClick={() => handleScroll("left")}
               disabled={!canScrollLeft}
-              className="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center bg-background hover:bg-brand hover:text-ivory active:scale-95 transition-all disabled:opacity-30 disabled:pointer-events-none cursor-pointer shadow-sm"
+              className="w-8 h-8 rounded-full flex items-center justify-center bg-secondary text-ivory hover:bg-brand active:scale-95 transition-all disabled:opacity-30 disabled:pointer-events-none cursor-pointer shadow-sm"
               aria-label="Previous"
             >
               <ChevronLeft className="w-4 h-4" />
@@ -103,7 +103,7 @@ export function TrendingGrid({ initialCategories }: { initialCategories?: Trendi
             <button
               onClick={() => handleScroll("right")}
               disabled={!canScrollRight}
-              className="w-8 h-8 rounded-full border border-neutral-300 flex items-center justify-center bg-background hover:bg-brand hover:text-ivory active:scale-95 transition-all disabled:opacity-30 disabled:pointer-events-none cursor-pointer shadow-sm"
+              className="w-8 h-8 rounded-full flex items-center justify-center bg-secondary text-ivory hover:bg-brand active:scale-95 transition-all disabled:opacity-30 disabled:pointer-events-none cursor-pointer shadow-sm"
               aria-label="Next"
             >
               <ChevronRight className="w-4 h-4" />
@@ -121,9 +121,9 @@ export function TrendingGrid({ initialCategories }: { initialCategories?: Trendi
           <Link
             key={cat.slug}
             href={normalizeHref(cat.slug)}
-            className="group relative block w-[42vw] sm:w-[30vw] md:w-[22vw] lg:w-[18vw] shrink-0 snap-start rounded-lg overflow-hidden"
+            className="group relative block w-[42vw] sm:w-[30vw] md:w-[22vw] lg:w-[18vw] shrink-0 snap-start rounded-2xl overflow-hidden"
           >
-            <div className="relative aspect-[3/4] overflow-hidden bg-muted w-full rounded-lg">
+            <div className="relative aspect-[3/4] overflow-hidden bg-muted w-full rounded-2xl">
               <Image
                 src={cat.image}
                 alt={cat.name}
@@ -136,11 +136,11 @@ export function TrendingGrid({ initialCategories }: { initialCategories?: Trendi
               
               {/* Category Title Label */}
               <div className="absolute inset-x-0 bottom-0 p-3.5 text-center flex flex-col items-center justify-end">
-                <span className="text-ivory text-xs md:text-sm font-bold tracking-[0.18em] uppercase drop-shadow-md">
+                <span className="text-ivory text-sm md:text-base font-medium drop-shadow-md">
                   {cat.name}
                 </span>
-                <span className="text-[9px] text-white/80 font-medium tracking-widest mt-1 uppercase border-b border-white/40 pb-0.5 group-hover:border-background transition-all">
-                  Shop Now →
+                <span className="text-[11px] text-white/85 mt-1 border-b border-white/40 pb-0.5 group-hover:border-white transition-all">
+                  Shop now →
                 </span>
               </div>
             </div>

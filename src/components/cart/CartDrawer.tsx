@@ -31,7 +31,7 @@ export function CartDrawer() {
       </SheetTrigger>
       <SheetContent side="right" className="w-full sm:w-[420px] p-0">
         <SheetHeader className="px-6 py-4 border-b border-border">
-          <SheetTitle className="text-sm font-medium tracking-wide">SHOPPING BAG ({count})</SheetTitle>
+          <SheetTitle className="text-base font-medium">Shopping bag ({count})</SheetTitle>
         </SheetHeader>
 
         {items.length === 0 ? (
@@ -41,9 +41,9 @@ export function CartDrawer() {
             <Link
               href="/woman"
               onClick={() => setOpen(false)}
-              className="bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-brand-hover transition-colors"
+              className="bg-brand text-ivory text-sm font-medium px-8 py-3 hover:bg-brand-hover transition-colors rounded-lg"
             >
-              CONTINUE SHOPPING
+              Continue shopping
             </Link>
           </div>
         ) : (
@@ -51,7 +51,7 @@ export function CartDrawer() {
             <div className="flex-1 overflow-y-auto px-6 py-4 space-y-4">
               {items.map((item) => (
                 <div key={item.productId} className="flex gap-3">
-                  <div className="relative w-20 h-24 bg-muted shrink-0 overflow-hidden">
+                  <div className="relative w-20 h-24 bg-muted shrink-0 overflow-hidden rounded-xl">
                     <Image src={item.image} alt={item.name} fill className="object-cover" sizes="80px" />
                   </div>
                   <div className="flex-1 flex flex-col justify-between">
@@ -80,7 +80,7 @@ export function CartDrawer() {
                       </div>
                       <button
                         onClick={() => removeItem(item.productId)}
-                        className="p-1.5 text-muted-foreground hover:text-red-600 transition-colors"
+                        className="p-1.5 text-muted-foreground hover:text-danger transition-colors"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -98,16 +98,16 @@ export function CartDrawer() {
               <Link
                 href="/checkout"
                 onClick={() => setOpen(false)}
-                className="block w-full bg-brand text-ivory text-center text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors"
+                className="block w-full bg-brand text-ivory text-center text-sm font-medium py-4 hover:bg-brand-hover transition-colors rounded-lg"
               >
-                CHECKOUT
+                Checkout
               </Link>
               <Link
                 href="/cart"
                 onClick={() => setOpen(false)}
-                className="block w-full text-center text-xs tracking-[0.2em] py-3 border border-border hover:border-foreground transition-colors"
+                className="block w-full text-center text-sm py-3 border border-border hover:border-foreground transition-colors rounded-lg"
               >
-                VIEW CART
+                View cart
               </Link>
             </div>
           </div>

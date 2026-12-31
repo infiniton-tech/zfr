@@ -19,7 +19,7 @@ export function HeroSection({ title, subtitle, image, leftImage, rightImage, cta
   const singleImage = leftImage || image || "";
 
   return (
-    <section className="relative h-screen w-full flex flex-col md:flex-row overflow-hidden">
+    <section className="relative h-full w-full flex flex-col md:flex-row overflow-hidden">
       {hasDualImages ? (
         <>
           {/* Left Image */}
@@ -63,18 +63,18 @@ export function HeroSection({ title, subtitle, image, leftImage, rightImage, cta
       <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-black/60 pointer-events-none z-10" />
 
       {/* Centered Text Overlay */}
-      <div className="absolute inset-0 flex flex-col items-center justify-end pb-24 md:pb-32 text-ivory z-20">
-        <h2 className="text-3xl md:text-5xl font-light tracking-[0.15em] mb-4 drop-shadow-lg">
+      <div className="absolute inset-0 flex flex-col items-center justify-end pb-16 md:pb-20 text-ivory text-center px-6 z-20">
+        <h2 className="font-serif text-3xl md:text-5xl mb-4 drop-shadow-lg">
           {title}
         </h2>
         {subtitle && (
-          <p className="text-sm md:text-base font-light tracking-wider mb-8 opacity-90 drop-shadow">
+          <p className="text-sm md:text-lg mb-8 opacity-90 drop-shadow">
             {subtitle}
           </p>
         )}
         <Link
           href={normalizeHref(ctaLink)}
-          className="inline-block bg-ivory text-brand text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-brand hover:text-ivory transition-colors duration-300"
+          className="inline-block bg-brand hover:bg-brand-hover text-ivory text-lg px-8 py-3 rounded-xl shadow-lg transition-colors"
         >
           {ctaText}
         </Link>

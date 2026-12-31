@@ -43,31 +43,31 @@ export default function LoginPage() {
           <Link href="/" aria-label="ZFR home">
             <Logo className="h-8 mx-auto" />
           </Link>
-          <h1 className="text-lg font-medium mt-6 tracking-wide">LOG IN</h1>
+          <h1 className="text-lg font-medium mt-6 tracking-wide">Log in</h1>
           <p className="text-sm text-muted-foreground mt-2">Welcome back! Please log in to your account.</p>
         </div>
 
         <form className="space-y-5" onSubmit={handleSubmit}>
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-xs tracking-wider">EMAIL</Label>
+            <Label htmlFor="email" className="text-xs tracking-wider">Email</Label>
             <Input
               id="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="rounded-none border-border focus:border-foreground"
+              className="h-11 rounded-xl border-border focus:border-foreground"
               placeholder="your@email.com"
               required
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="password" className="text-xs tracking-wider">PASSWORD</Label>
+            <Label htmlFor="password" className="text-xs tracking-wider">Password</Label>
             <Input
               id="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="rounded-none border-border focus:border-foreground"
+              className="h-11 rounded-xl border-border focus:border-foreground"
               placeholder="••••••••"
               required
             />
@@ -75,7 +75,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-brand text-ivory text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors disabled:opacity-50"
+            className="w-full bg-brand text-ivory text-sm font-medium py-4 hover:bg-brand-hover transition-colors disabled:opacity-50 rounded-lg"
           >
             {loading ? "LOGGING IN..." : "LOG IN"}
           </button>

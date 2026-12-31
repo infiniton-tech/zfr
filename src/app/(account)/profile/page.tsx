@@ -78,35 +78,35 @@ export default function ProfilePage() {
       {isAdmin && (
         <div className="p-4 bg-muted/50 border border-border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold tracking-wider">ADMINISTRATOR CONTROL PANEL</p>
+            <p className="text-xs font-semibold tracking-wider">Administrator control panel</p>
             <p className="text-xs text-muted-foreground mt-0.5">You have administrative access to manage ZFR storefront.</p>
           </div>
           <Link
             href="/admin"
-            className="self-start sm:self-auto bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-6 py-3 hover:bg-brand-hover transition-colors"
+            className="self-start sm:self-auto bg-brand text-ivory text-sm font-medium px-6 py-3 hover:bg-brand-hover transition-colors rounded-lg"
           >
-            GO TO ADMIN
+            Go to admin
           </Link>
         </div>
       )}
 
       <div>
-        <h2 className="text-sm font-medium tracking-wide mb-6">PERSONAL INFORMATION</h2>
+        <h2 className="text-base font-medium mb-6">Personal information</h2>
         <form className="space-y-5 max-w-md" onSubmit={handleSubmit}>
           <div className="space-y-2">
-            <Label htmlFor="name" className="text-xs tracking-wider">FULL NAME</Label>
-            <Input id="name" value={name} onChange={(e) => setName(e.target.value)} className="rounded-none" required />
+            <Label htmlFor="name" className="text-xs tracking-wider">Full name</Label>
+            <Input id="name" value={name} onChange={(e) => setName(e.target.value)} className="h-11 rounded-xl" required />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-xs tracking-wider">EMAIL</Label>
-            <Input id="email" type="email" value={email} disabled className="rounded-none bg-muted cursor-not-allowed text-muted-foreground" />
+            <Label htmlFor="email" className="text-xs tracking-wider">Email</Label>
+            <Input id="email" type="email" value={email} disabled className="h-11 rounded-xl bg-muted cursor-not-allowed text-muted-foreground" />
             <p className="text-[10px] text-muted-foreground">Email address cannot be changed.</p>
           </div>
           <div className="space-y-2">
-            <Label htmlFor="phone" className="text-xs tracking-wider">PHONE</Label>
-            <Input id="phone" value={phone} onChange={(e) => setPhone(e.target.value)} className="rounded-none" placeholder="+971 XX XXX XXXX" />
+            <Label htmlFor="phone" className="text-xs tracking-wider">Phone</Label>
+            <Input id="phone" value={phone} onChange={(e) => setPhone(e.target.value)} className="h-11 rounded-xl" placeholder="+971 XX XXX XXXX" />
           </div>
-          <button type="submit" disabled={loading} className="bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-brand-hover transition-colors disabled:opacity-50">
+          <button type="submit" disabled={loading} className="bg-brand text-ivory text-sm font-medium px-8 py-3 hover:bg-brand-hover transition-colors disabled:opacity-50 rounded-lg">
             {loading ? "SAVING..." : "SAVE CHANGES"}
           </button>
         </form>
