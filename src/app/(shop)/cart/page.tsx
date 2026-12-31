@@ -29,9 +29,9 @@ export default function CartPage() {
         <p className="text-sm text-muted-foreground mb-6">Add some items to get started</p>
         <Link
           href="/woman"
-          className="bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-brand-hover transition-colors"
+          className="bg-brand text-ivory text-sm font-medium px-8 py-3 hover:bg-brand-hover transition-colors rounded-lg"
         >
-          CONTINUE SHOPPING
+          Continue shopping
         </Link>
       </div>
     );
@@ -40,14 +40,14 @@ export default function CartPage() {
   return (
     <div className="pt-[56px] min-h-screen bg-background">
       <div className="px-4 md:px-8 py-8 max-w-6xl mx-auto">
-        <h1 className="text-lg font-medium tracking-wide mb-8">SHOPPING BAG ({items.length})</h1>
+        <h1 className="text-2xl mb-6">Shopping bag ({items.length})</h1>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Items */}
           <div className="lg:col-span-2 space-y-6">
             {items.map((item) => (
               <div key={item.productId} className="flex gap-4 pb-6 border-b border-border">
-                <div className="relative w-24 h-32 bg-muted shrink-0 overflow-hidden">
+                <div className="relative w-24 h-32 bg-muted shrink-0 overflow-hidden rounded-xl">
                   <Image src={item.image} alt={item.name} fill className="object-cover" sizes="96px" />
                 </div>
                 <div className="flex-1 flex flex-col justify-between">
@@ -78,7 +78,7 @@ export default function CartPage() {
                     </div>
                     <button
                       onClick={() => removeItem(item.productId)}
-                      className="p-2 text-muted-foreground hover:text-red-600 transition-colors"
+                      className="p-2 text-muted-foreground hover:text-danger transition-colors"
                       aria-label="Remove item"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -90,8 +90,8 @@ export default function CartPage() {
           </div>
 
           {/* Summary */}
-          <div className="bg-muted p-6 h-fit">
-            <h2 className="text-sm font-medium tracking-wide mb-6">ORDER SUMMARY</h2>
+          <div className="surface rounded-2xl p-6 h-fit">
+            <h2 className="text-base font-medium mb-6">Order summary</h2>
             <div className="space-y-3 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Subtotal</span>
@@ -108,15 +108,15 @@ export default function CartPage() {
             </div>
             <button
               onClick={handleCheckout}
-              className="block w-full mt-6 bg-brand text-ivory text-center text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors cursor-pointer"
+              className="block w-full mt-6 bg-brand text-ivory text-center text-sm font-medium py-4 hover:bg-brand-hover transition-colors cursor-pointer rounded-lg"
             >
-              CHECKOUT
+              Checkout
             </button>
             <Link
               href="/woman"
-              className="block w-full mt-3 text-center text-xs tracking-[0.2em] py-3 border border-border hover:border-foreground transition-colors"
+              className="block w-full mt-3 text-center text-sm py-3 border border-border hover:border-foreground transition-colors rounded-lg"
             >
-              CONTINUE SHOPPING
+              Continue shopping
             </Link>
           </div>
         </div>

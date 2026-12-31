@@ -12,14 +12,23 @@
   --font-heading: var(--font-bodoni);
   --font-serif: var(--font-bodoni);
 
-  /* ZFR brand palette (red and black, from the official Facebook page) */
+  /* ZFR brand palette — Bengal green, deep red, ivory */
   --color-brand: var(--zfr-red);
-  --color-brand-deep: var(--zfr-black);
+  --color-brand-deep: var(--brand-deep);
   --color-brand-hover: var(--zfr-red-hover);
+  --color-green: var(--zfr-green);
+  --color-green-deep: var(--zfr-green-deep);
+  --color-green-soft: var(--zfr-green-soft);
+  --color-sage: var(--zfr-sage);
   --color-ivory: var(--zfr-ivory);
   --color-ivory-soft: var(--zfr-ivory-soft);
   --color-crimson: var(--zfr-crimson);
-  --color-ink: var(--zfr-ink);
+  /* Context-aware: ivory on green, dark on ivory surfaces */
+  --color-ink: var(--ink);
+  --color-link: var(--link);
+  --color-danger: var(--danger);
+  --color-field: var(--field);
+  --color-field-foreground: var(--field-foreground);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -59,54 +68,135 @@
 }
 
 :root {
-  /* Site is light-themed only — prevents browser/OS auto dark mode
-     from inverting colors and hiding dark logos on dark backgrounds */
+  /* Site is light-scheme only — prevents browser/OS auto dark mode
+     from inverting colors and hiding logos */
   color-scheme: light;
 
-  /* ZFR Brand — deep red and black, with ivory for text on dark */
-  --zfr-red: #960202;
-  --zfr-red-hover: #7a0101;
-  --zfr-black: #0f0d0d;
-  --zfr-ivory: #f7f3ee;
+  /* ZFR Brand — Bengal green, deep red and ivory */
+  --zfr-green: #00503a;
+  --zfr-green-deep: #06402f;
+  --zfr-green-soft: #1d6450;
+  --zfr-sage: #c9d6c6;
+  --zfr-red: #8b0000;
+  --zfr-red-hover: #a50d0d;
+  --zfr-ivory: #f6f1ea;
   --zfr-ivory-soft: #fcfbf9;
-  --zfr-crimson: #c1121f;
-  --zfr-ink: #171313;
+  --zfr-crimson: #b3121c;
+  --zfr-ink-dark: #26221f;
 
-  --background: var(--zfr-ivory-soft);
-  --foreground: var(--zfr-ink);
-  --card: var(--zfr-ivory-soft);
-  --card-foreground: var(--zfr-ink);
-  --popover: var(--zfr-ivory-soft);
-  --popover-foreground: var(--zfr-ink);
+  /* Storefront: green page, ivory text. Ivory cards re-scope these
+     tokens through the .surface rule below. */
+  --ink: var(--zfr-ivory);
+  --link: #ffffff;
+  --danger: #ffb4ab;
+  --brand-deep: var(--zfr-green-deep);
+  --field: var(--zfr-ivory);
+  --field-foreground: var(--zfr-ink-dark);
+
+  --background: var(--zfr-green);
+  --foreground: var(--zfr-ivory);
+  --card: var(--zfr-ivory);
+  --card-foreground: var(--zfr-ink-dark);
+  --popover: var(--zfr-ivory);
+  --popover-foreground: var(--zfr-ink-dark);
   --primary: var(--zfr-red);
   --primary-foreground: var(--zfr-ivory);
-  --secondary: #f1edea;
-  --secondary-foreground: var(--zfr-ink);
-  --muted: #f1edea;
-  --muted-foreground: #6b6463;
-  --accent: #f1edea;
-  --accent-foreground: var(--zfr-ink);
+  --secondary: var(--zfr-green-soft);
+  --secondary-foreground: var(--zfr-ivory);
+  --muted: var(--zfr-green-deep);
+  --muted-foreground: var(--zfr-sage);
+  --accent: var(--zfr-green-soft);
+  --accent-foreground: var(--zfr-ivory);
   --destructive: #b3261e;
-  --border: #e6e0dc;
-  --input: #e6e0dc;
-  --ring: var(--zfr-red);
-  --radius: 0rem;
+  --border: #2b6f5b;
+  --input: #2b6f5b;
+  --ring: var(--zfr-sage);
+  --radius: 0.75rem;
   --chart-1: var(--zfr-red);
-  --chart-2: var(--zfr-black);
+  --chart-2: var(--zfr-green);
   --chart-3: #3a3434;
   --chart-4: #c9c0bc;
   --chart-5: #e6e0dc;
   --sidebar: var(--zfr-ivory-soft);
-  --sidebar-foreground: var(--zfr-ink);
+  --sidebar-foreground: var(--zfr-ink-dark);
   --sidebar-primary: var(--zfr-red);
   --sidebar-primary-foreground: var(--zfr-ivory);
   --sidebar-accent: #f1edea;
-  --sidebar-accent-foreground: var(--zfr-ink);
+  --sidebar-accent-foreground: var(--zfr-ink-dark);
   --sidebar-border: #e6e0dc;
   --sidebar-ring: var(--zfr-red);
 
   --zfr-header-height: 56px;
   --zfr-section-padding: 48px;
+}
+
+/* Ivory surfaces (cards, sheets, dialogs, bottom nav): dark text on ivory */
+.surface,
+.bg-card,
+.bg-popover {
+  --ink: var(--zfr-ink-dark);
+  --link: var(--zfr-red);
+  --danger: #b3261e;
+  --field: #ffffff;
+  --background: var(--zfr-ivory);
+  --foreground: var(--zfr-ink-dark);
+  --secondary: #e9e0d3;
+  --secondary-foreground: var(--zfr-ink-dark);
+  --muted: #e3dacd;
+  --muted-foreground: #6b645f;
+  --accent: #e9e0d3;
+  --accent-foreground: var(--zfr-ink-dark);
+  --border: #ddd3c5;
+  --input: #cfc4b4;
+  --ring: var(--zfr-red);
+  color: var(--zfr-ink-dark);
+}
+.surface {
+  background-color: var(--zfr-ivory);
+}
+
+/* Admin panel keeps its light, square working theme */
+:root:has([data-admin]) {
+  --ink: #171313;
+  --link: #960202;
+  --danger: #b3261e;
+  --brand-deep: #0f0d0d;
+  --field: transparent;
+  --field-foreground: #171313;
+  --zfr-red: #960202;
+  --zfr-red-hover: #7a0101;
+  --zfr-ivory: #f7f3ee;
+  --background: var(--zfr-ivory-soft);
+  --foreground: #171313;
+  --card: var(--zfr-ivory-soft);
+  --card-foreground: #171313;
+  --popover: var(--zfr-ivory-soft);
+  --popover-foreground: #171313;
+  --secondary: #f1edea;
+  --secondary-foreground: #171313;
+  --muted: #f1edea;
+  --muted-foreground: #6b6463;
+  --accent: #f1edea;
+  --accent-foreground: #171313;
+  --border: #e6e0dc;
+  --input: #e6e0dc;
+  --ring: var(--zfr-red);
+  --radius: 0rem;
+  --chart-2: #0f0d0d;
+}
+:root:has([data-admin]) :is(.surface, .bg-card, .bg-popover) {
+  --ink: #171313;
+  --link: #960202;
+  --field: transparent;
+  --background: var(--zfr-ivory-soft);
+  --foreground: #171313;
+  --secondary: #f1edea;
+  --muted: #f1edea;
+  --muted-foreground: #6b6463;
+  --accent: #f1edea;
+  --border: #e6e0dc;
+  --input: #e6e0dc;
+  color: #171313;
 }
 
 @layer base {
@@ -120,12 +210,6 @@
     @apply font-sans;
     scroll-behavior: smooth;
   }
-  /* Display headings use the Didone serif that matches the ZFR wordmark */
-  h1,
-  h2 {
-    font-family: var(--font-heading);
-    letter-spacing: 0.01em;
-  }
 }
 
 @layer utilities {
@@ -134,7 +218,7 @@
   }
   
   .animate-shimmer {
-    background-image: linear-gradient(90deg, var(--color-muted) 25%, #e9e4e0 50%, var(--color-muted) 75%);
+    background-image: linear-gradient(90deg, var(--color-muted) 25%, color-mix(in srgb, var(--color-muted) 80%, white) 50%, var(--color-muted) 75%);
     background-size: 200% 100%;
     animation: shimmer-anim 1.5s infinite linear;
   }
@@ -162,12 +246,71 @@
   }
 }
 
-/* Brand texture — near-black with a faint red glow, used on the footer,
-   splash and loading screen (echoes the red-and-black ZFR posts) */
+/* Brand backdrop — deep Bengal green, used on the footer, splash and
+   loading screen */
 .bg-brand-fabric {
-  background-color: var(--zfr-black);
-  background-image:
-    radial-gradient(110% 80% at 15% 0%, rgb(150 2 2 / 0.28), transparent 60%),
-    radial-gradient(90% 70% at 90% 100%, rgb(0 0 0 / 0.5), transparent 65%),
-    linear-gradient(160deg, #1a1212 0%, #0f0d0d 55%, #080707 100%);
+  background-color: var(--zfr-green);
+  background-image: linear-gradient(180deg, #00503a 0%, #00503a 70%, #0b3a2c 100%);
+}
+
+.scrollbar-none,
+.scrollbar-hide {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar,
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* Welcome intro — the logo is the loading sign: a ghost wordmark that
+   fills left to right under a sweep of light, then the curtain lifts */
+.zfr-intro {
+  transition: transform 600ms cubic-bezier(0.76, 0, 0.24, 1);
+  will-change: transform;
+}
+.zfr-intro-leave {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+.zfr-intro-meta {
+  animation: zfr-intro-fade 600ms ease-out 300ms both;
+}
+.zfr-logo-loader {
+  animation: zfr-logo-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zfr-logo-fill {
+  animation: zfr-logo-fill 1400ms cubic-bezier(0.65, 0, 0.35, 1) both;
+  filter: drop-shadow(0 8px 28px rgb(246 241 234 / 0.25));
+}
+.zfr-logo-loader:not(.zfr-logo-loader-loop) .zfr-logo-fill {
+  animation: zfr-logo-fill 1400ms cubic-bezier(0.65, 0, 0.35, 1) both, zfr-logo-glow 700ms ease-out 1300ms both;
+}
+@keyframes zfr-logo-glow {
+  0% { filter: drop-shadow(0 0 0 rgb(246 241 234 / 0)); }
+  50% { filter: drop-shadow(0 0 26px rgb(246 241 234 / 0.6)); }
+  100% { filter: drop-shadow(0 8px 28px rgb(246 241 234 / 0.25)); }
+}
+.zfr-logo-loader-loop .zfr-logo-fill {
+  animation: zfr-logo-fill-loop 1800ms cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes zfr-logo-in {
+  0% { opacity: 0; transform: translateY(12px) scale(0.95); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes zfr-logo-fill {
+  0% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes zfr-logo-fill-loop {
+  0% { clip-path: inset(0 100% 0 0); }
+  55%, 75% { clip-path: inset(0 0 0 0); }
+  100% { clip-path: inset(0 0 0 100%); }
+}
+@keyframes zfr-intro-fade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zfr-logo-loader, .zfr-logo-fill { animation: none; }
 }

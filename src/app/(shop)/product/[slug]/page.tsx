@@ -48,10 +48,10 @@ function ProductPageSkeleton() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           {/* Image Gallery Skeleton */}
           <div className="space-y-3">
-            <div className="relative aspect-[3/4] bg-muted w-full" />
+            <div className="relative aspect-[3/4] bg-muted w-full rounded-xl" />
             <div className="grid grid-cols-4 gap-2">
               {Array.from({ length: 4 }).map((_, i) => (
-                <div key={i} className="relative aspect-square bg-muted" />
+                <div key={i} className="relative aspect-square bg-muted rounded-xl" />
               ))}
             </div>
           </div>
@@ -116,7 +116,7 @@ async function ProductPageWrapper({ slug }: { slug: string }) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           {/* Image Gallery */}
           <div className="space-y-3">
-            <div className="relative aspect-[3/4] bg-muted overflow-hidden">
+            <div className="relative aspect-[3/4] bg-muted overflow-hidden rounded-xl">
               <Image
                 src={product.images[0]}
                 alt={product.name}
@@ -129,7 +129,7 @@ async function ProductPageWrapper({ slug }: { slug: string }) {
             {product.images.length > 1 && (
               <div className="grid grid-cols-4 gap-2">
                 {product.images.slice(1, 5).map((img: string, i: number) => (
-                  <div key={i} className="relative aspect-square bg-muted overflow-hidden">
+                  <div key={i} className="relative aspect-square bg-muted overflow-hidden rounded-xl">
                     <Image src={img} alt={`${product.name} ${i + 2}`} fill className="object-cover" sizes="12vw" />
                   </div>
                 ))}
@@ -155,35 +155,35 @@ async function ProductPageWrapper({ slug }: { slug: string }) {
             {/* Wishlist / Share */}
             <div className="flex items-center gap-3 mt-4 mb-8">
               <WishlistButton productId={product._id} className="flex-1 text-xs tracking-wider" showLabel />
-              <button className="flex-1 flex items-center justify-center gap-2 p-4 border border-border hover:border-brand transition-colors text-xs tracking-wider" aria-label="Share">
+              <button className="flex-1 flex items-center justify-center gap-2 p-4 border border-border hover:border-link transition-colors text-xs tracking-wider" aria-label="Share">
                 <Share2 className="w-4 h-4" />
-                SHARE
+                Share
               </button>
             </div>
 
             {/* Info accordion */}
             <Accordion className="w-full">
               <AccordionItem value="description">
-                <AccordionTrigger className="text-xs tracking-wider">DESCRIPTION</AccordionTrigger>
+                <AccordionTrigger className="text-xs tracking-wider">Description</AccordionTrigger>
                 <AccordionContent className="text-sm text-muted-foreground leading-relaxed">
                   {product.description}
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="materials">
-                <AccordionTrigger className="text-xs tracking-wider">MATERIALS & CARE</AccordionTrigger>
+                <AccordionTrigger className="text-xs tracking-wider">Materials & care</AccordionTrigger>
                 <AccordionContent className="text-sm text-muted-foreground">
                   {product.materials?.join(", ") || "See product label for details."}
                   {product.careInstructions && <p className="mt-2">{product.careInstructions}</p>}
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="shipping">
-                <AccordionTrigger className="text-xs tracking-wider">SHIPPING & RETURNS</AccordionTrigger>
+                <AccordionTrigger className="text-xs tracking-wider">Shipping & returns</AccordionTrigger>
                 <AccordionContent className="text-sm text-muted-foreground">
                   Delivery Fee: ৳60 (Inside Dhaka) | ৳120 (Outside Dhaka). Fast delivery across all 64 districts in Bangladesh.
                 </AccordionContent>
               </AccordionItem>
               <AccordionItem value="size">
-                <AccordionTrigger className="text-xs tracking-wider">SIZE GUIDE</AccordionTrigger>
+                <AccordionTrigger className="text-xs tracking-wider">Size guide</AccordionTrigger>
                 <AccordionContent className="text-sm text-muted-foreground">
                   <div className="flex items-center gap-2">
                     <Ruler className="w-4 h-4" />
@@ -214,7 +214,7 @@ async function ProductPageWrapper({ slug }: { slug: string }) {
       {/* Related Products */}
       {related.length > 0 && (
         <section className="px-4 md:px-8 py-10 border-t border-border">
-          <h2 className="text-sm font-medium tracking-[0.1em] mb-8">YOU MAY ALSO LIKE</h2>
+          <h2 className="text-lg text-sage mb-8">You may also like</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {related.map((product: Record<string, unknown>) => (
               <ProductCard

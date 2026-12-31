@@ -80,7 +80,7 @@ export function AddToCart({ product }: AddToCartProps) {
                 key={color.name}
                 onClick={() => setSelectedColor(color.name)}
                 className={`w-8 h-8 rounded-full border-2 transition-colors ${
-                  selectedColor === color.name ? "border-brand" : "border-transparent hover:border-gray-400"
+                  selectedColor === color.name ? "border-link" : "border-transparent hover:border-border"
                 }`}
                 style={{ backgroundColor: color.hex }}
                 title={color.name}
@@ -100,11 +100,11 @@ export function AddToCart({ product }: AddToCartProps) {
                 key={size.name}
                 disabled={!size.inStock}
                 onClick={() => setSelectedSize(size.name)}
-                className={`min-w-[48px] px-3 py-2 text-xs border transition-colors ${
+                className={`min-w-[48px] px-3 py-2 rounded-lg text-xs border transition-colors ${
                   selectedSize === size.name
                     ? "bg-brand text-ivory border-brand"
                     : size.inStock
-                    ? "border-border hover:border-brand"
+                    ? "border-border hover:border-link"
                     : "border-border text-muted-foreground line-through cursor-not-allowed"
                 }`}
               >
@@ -119,7 +119,7 @@ export function AddToCart({ product }: AddToCartProps) {
       {product.stockQuantity !== undefined && product.stockQuantity <= 0 ? (
         <button
           disabled
-          className="w-full bg-gray-200 text-gray-400 text-xs font-medium tracking-[0.2em] py-4 cursor-not-allowed uppercase"
+          className="w-full bg-muted text-muted-foreground text-sm font-medium py-4 cursor-not-allowed uppercase rounded-lg"
         >
           Out of Stock
         </button>
@@ -127,13 +127,13 @@ export function AddToCart({ product }: AddToCartProps) {
         <div className="space-y-3">
           <button
             onClick={handleBuyNow}
-            className="w-full bg-brand text-ivory text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors uppercase"
+            className="w-full bg-brand text-ivory text-sm font-medium py-4 hover:bg-brand-hover transition-colors uppercase rounded-lg"
           >
             Buy Now
           </button>
           <button
             onClick={handleAddToCart}
-            className="w-full border border-brand text-ink text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand hover:text-ivory transition-colors uppercase"
+            className="w-full border border-link text-ink text-sm font-medium py-4 hover:bg-brand hover:text-ivory transition-colors uppercase rounded-lg"
           >
             Add to Cart
           </button>

@@ -26,32 +26,20 @@ export function ProductCard({ product }: ProductCardProps) {
   const inWishlist = isInWishlist(product._id);
 
   return (
-    <div className="group flex flex-col h-full">
+    <div className="surface group flex flex-col h-full rounded-2xl p-2.5 md:p-3 shadow-md shadow-black/10">
       {/* Image Container */}
-      <div className="relative block aspect-[3/4] overflow-hidden rounded-lg bg-muted mb-2.5">
+      <div className="relative block aspect-[3/4] overflow-hidden rounded-xl bg-muted mb-2.5">
         <Link href={`/product/${product.slug}`} className="block relative w-full h-full">
-          <Image
-            src={product.images[0]}
-            alt={product.name}
-            fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
-            sizes="(max-width: 768px) 50vw, 25vw"
-          />
+          {product.images?.[0] && (
+            <Image
+              src={product.images[0]}
+              alt={product.name}
+              fill
+              className="object-cover transition-transform duration-500 group-hover:scale-105"
+              sizes="(max-width: 768px) 50vw, 25vw"
+            />
+          )}
         </Link>
-
-        {/* Badges */}
-        <div className="absolute top-2 left-2 flex flex-col gap-1 z-10 pointer-events-none">
-          {product.isSale && (
-            <span className="bg-crimson text-ivory text-[9px] font-bold tracking-widest px-2 py-0.5 rounded-sm uppercase shadow-sm">
-              SALE
-            </span>
-          )}
-          {product.isNewArrival && !product.isSale && (
-            <span className="bg-brand-deep text-ivory text-[9px] font-bold tracking-widest px-2 py-0.5 rounded-sm uppercase shadow-sm">
-              NEW
-            </span>
-          )}
-        </div>
 
         {/* Wishlist Button */}
         <button
@@ -63,17 +51,17 @@ export function ProductCard({ product }: ProductCardProps) {
           className={cn(
             "absolute top-2 right-2 p-2 rounded-full shadow-sm backdrop-blur-sm transition-all duration-300 z-10",
             inWishlist
-              ? "bg-ivory text-crimson scale-105"
-              : "bg-ivory/80 hover:bg-background text-neutral-700 hover:text-brand hover:scale-105"
+              ? "bg-ivory text-brand scale-105"
+              : "bg-ivory/85 hover:bg-ivory text-ink/70 hover:text-brand hover:scale-105"
           )}
-          aria-label="Add to wishlist"
+          aria-label={inWishlist ? "Remove from wishlist" : "Add to wishlist"}
         >
           <Heart className={cn("w-3.5 h-3.5 md:w-4 md:h-4", inWishlist && "fill-current")} />
         </button>
       </div>
 
       {/* Info */}
-      <div className="flex flex-col flex-1 justify-between px-0.5">
+      <div className="flex flex-col flex-1 justify-between px-1 pb-1">
         <div>
           {/* Color swatches */}
           {product.colors && product.colors.length > 0 && (
@@ -91,25 +79,36 @@ export function ProductCard({ product }: ProductCardProps) {
 
           <Link
             href={`/product/${product.slug}`}
-            className="text-xs font-medium text-ink/85 line-clamp-2 leading-snug hover:text-brand transition-colors"
+            className="text-sm text-ink line-clamp-2 leading-snug hover:text-brand transition-colors"
           >
             {product.name}
+            {product.isSale ? (
+              <span className="ml-1.5 inline-block align-middle bg-brand text-ivory text-[11px] font-medium px-2 py-0.5 rounded-md">
+                Sale
+              </span>
+            ) : product.isNewArrival ? (
+              <span className="ml-1.5 inline-block align-middle bg-brand text-ivory text-[11px] font-medium px-2 py-0.5 rounded-md">
+                New
+              </span>
+            ) : null}
           </Link>
         </div>
 
-        <div className="mt-1.5 flex items-center justify-between">
-          <div className="flex items-baseline gap-1.5">
-            <span className="text-xs font-bold text-ink">{formatPrice(product.price)}</span>
+        <div className="mt-1 flex items-center justify-between gap-2">
+          <div className="flex items-baseline gap-1.5 flex-wrap">
+            <span className="text-sm font-semibold text-ink">{formatPrice(product.price)}</span>
             {product.compareAtPrice && (
-              <span className="text-[10px] text-neutral-400 line-through">
+              <span className="text-[11px] text-muted-foreground line-through">
                 {formatPrice(product.compareAtPrice)}
               </span>
             )}
           </div>
 
-          <div className="flex items-center text-[10px] text-amber-500 font-medium">
-            ★ {product.rating || 5.0}
-          </div>
+          {product.rating ? (
+            <div className="flex items-center text-[11px] text-amber-600 font-medium shrink-0">
+              ★ {product.rating}
+            </div>
+          ) : null}
         </div>
       </div>
     </div>

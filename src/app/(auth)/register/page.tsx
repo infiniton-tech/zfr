@@ -60,55 +60,55 @@ export default function RegisterPage() {
           <Link href="/" aria-label="ZFR home">
             <Logo className="h-8 mx-auto" />
           </Link>
-          <h1 className="text-lg font-medium mt-6 tracking-wide">CREATE ACCOUNT</h1>
+          <h1 className="text-lg font-medium mt-6 tracking-wide">Create account</h1>
           <p className="text-sm text-muted-foreground mt-2">Join us and enjoy exclusive benefits.</p>
         </div>
 
         <form className="space-y-5" onSubmit={handleSubmit}>
           <div className="space-y-2">
-            <Label htmlFor="name" className="text-xs tracking-wider">FULL NAME</Label>
+            <Label htmlFor="name" className="text-xs tracking-wider">Full name</Label>
             <Input
               id="name"
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="rounded-none border-border focus:border-foreground"
+              className="h-11 rounded-xl border-border focus:border-foreground"
               placeholder="John Doe"
               required
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="email" className="text-xs tracking-wider">EMAIL</Label>
+            <Label htmlFor="email" className="text-xs tracking-wider">Email</Label>
             <Input
               id="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="rounded-none border-border focus:border-foreground"
+              className="h-11 rounded-xl border-border focus:border-foreground"
               placeholder="your@email.com"
               required
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="password" className="text-xs tracking-wider">PASSWORD</Label>
+            <Label htmlFor="password" className="text-xs tracking-wider">Password</Label>
             <Input
               id="password"
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="rounded-none border-border focus:border-foreground"
+              className="h-11 rounded-xl border-border focus:border-foreground"
               placeholder="••••••••"
               required
             />
           </div>
           <div className="space-y-2">
-            <Label htmlFor="confirm" className="text-xs tracking-wider">CONFIRM PASSWORD</Label>
+            <Label htmlFor="confirm" className="text-xs tracking-wider">Confirm password</Label>
             <Input
               id="confirm"
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="rounded-none border-border focus:border-foreground"
+              className="h-11 rounded-xl border-border focus:border-foreground"
               placeholder="••••••••"
               required
             />
@@ -116,7 +116,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-brand text-ivory text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors disabled:opacity-50"
+            className="w-full bg-brand text-ivory text-sm font-medium py-4 hover:bg-brand-hover transition-colors disabled:opacity-50 rounded-lg"
           >
             {loading ? "CREATING ACCOUNT..." : "CREATE ACCOUNT"}
           </button>

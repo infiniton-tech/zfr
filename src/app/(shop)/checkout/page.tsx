@@ -221,8 +221,8 @@ export default function CheckoutPage() {
       <div className="pt-[56px] min-h-screen bg-background flex flex-col items-center justify-center px-4">
         <h1 className="text-xl font-medium mb-2">Your cart is empty</h1>
         <p className="text-sm text-muted-foreground mb-6">Add items to proceed to checkout</p>
-        <Link href="/woman" className="bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-8 py-3">
-          SHOP NOW
+        <Link href="/woman" className="bg-brand text-ivory text-sm font-medium px-8 py-3 rounded-lg">
+          Shop now
         </Link>
       </div>
     );
@@ -230,27 +230,36 @@ export default function CheckoutPage() {
 
   if (completed) {
     return (
-      <div className="pt-[56px] min-h-screen bg-background flex flex-col items-center justify-center px-4">
-        <div className="w-16 h-16 rounded-full bg-green-100 flex items-center justify-center mb-6">
-          <Check className="w-8 h-8 text-green-600" />
+      <div className="pt-[56px] min-h-screen bg-background flex flex-col items-center justify-center px-4 text-center">
+        <div className="w-24 h-24 rounded-full border-[3px] border-ivory flex items-center justify-center mb-8">
+          <Check className="w-10 h-10 text-ivory" />
         </div>
-        <h1 className="text-2xl font-medium mb-2">Order Confirmed!</h1>
-        <p className="text-sm text-muted-foreground mb-1 text-center">
-          Thank you for your order. Your order number is: <span className="font-semibold text-foreground">{orderNumber}</span>
+        <h1 className="text-3xl text-ivory mb-3">Thank you</h1>
+        <p className="text-lg text-sage mb-2">Your order has been placed</p>
+        <p className="text-sm text-muted-foreground mb-1">
+          Order number: <span className="font-semibold text-foreground">{orderNumber}</span>
         </p>
-        <p className="text-xs text-muted-foreground mb-8 text-center">
+        <p className="text-sm text-muted-foreground mb-8 max-w-sm">
           {session?.user
-            ? "You can track this order in your account dashboard."
+            ? "You can track this order in your account."
             : "Please save your order number — we will contact you shortly to confirm delivery."}
         </p>
-        <div className="flex gap-4">
+        <a
+          href="https://wa.me/8801616764344"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="min-w-[240px] px-8 py-3.5 rounded-xl border-2 border-ivory text-lg text-ivory hover:bg-ivory hover:text-green transition-colors"
+        >
+          WhatsApp us
+        </a>
+        <div className="flex flex-wrap justify-center gap-3 mt-4">
           {session?.user && (
-            <Link href="/orders" className="border border-brand text-ink text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-ivory transition-colors">
-              MY ORDERS
+            <Link href="/orders" className="px-6 py-3 rounded-xl text-sm text-ivory bg-secondary hover:bg-secondary/70 transition-colors">
+              My orders
             </Link>
           )}
-          <Link href="/" className="bg-brand text-ivory text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-brand-hover transition-colors">
-            CONTINUE SHOPPING
+          <Link href="/" className="px-6 py-3 rounded-xl text-sm bg-brand text-ivory hover:bg-brand-hover transition-colors">
+            Continue shopping
           </Link>
         </div>
       </div>
@@ -260,6 +269,7 @@ export default function CheckoutPage() {
   return (
     <div className="pt-[56px] min-h-screen bg-background">
       <div className="max-w-4xl mx-auto px-4 md:px-8 py-8">
+        <h1 className="text-2xl mb-4">Checkout</h1>
         {/* Back link */}
         <Link href="/cart" className="flex items-center gap-1 text-xs text-muted-foreground hover:text-foreground mb-6">
           <ChevronLeft className="w-4 h-4" />
@@ -273,7 +283,7 @@ export default function CheckoutPage() {
               <div className="flex items-center gap-2">
                 <div
                   className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-medium ${
-                    i <= step ? "bg-brand text-ivory" : "bg-muted text-muted-foreground"
+                    i <= step ? "bg-ivory text-green" : "bg-secondary text-sage"
                   }`}
                 >
                   {i < step ? <Check className="w-4 h-4" /> : i + 1}
@@ -290,13 +300,13 @@ export default function CheckoutPage() {
           <div className="md:col-span-2">
             {step === 0 && (
               <form className="space-y-5" onSubmit={handleShippingSubmit}>
-                <h2 className="text-sm font-medium tracking-wide">SHIPPING INFORMATION</h2>
+                <h2 className="text-base font-medium">Shipping information</h2>
                 
                 {savedAddresses.length > 0 && (
-                  <div className="space-y-2 border border-border p-4 bg-muted/10 mb-4">
-                    <Label className="text-xs tracking-wider">SELECT SAVED ADDRESS</Label>
+                  <div className="space-y-2 border border-border p-4 bg-muted/10 mb-4 rounded-2xl">
+                    <Label className="text-xs tracking-wider">Select saved address</Label>
                     <select
-                      className="w-full border rounded-none p-2.5 text-xs bg-background"
+                      className="w-full border border-input h-11 rounded-xl px-3 text-sm bg-field text-field-foreground"
                       value={selectedAddressId}
                       onChange={(e) => handleAddressSelect(e.target.value)}
                     >
@@ -312,28 +322,28 @@ export default function CheckoutPage() {
 
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-2">
-                    <Label className="text-xs tracking-wider">FIRST NAME</Label>
-                    <Input className="rounded-none" value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
+                    <Label className="text-xs tracking-wider">First name</Label>
+                    <Input className="h-11 rounded-xl" value={firstName} onChange={(e) => setFirstName(e.target.value)} required />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-xs tracking-wider">LAST NAME</Label>
-                    <Input className="rounded-none" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
+                    <Label className="text-xs tracking-wider">Last name</Label>
+                    <Input className="h-11 rounded-xl" value={lastName} onChange={(e) => setLastName(e.target.value)} required />
                   </div>
                 </div>
                 
                 <div className="space-y-2">
-                  <Label className="text-xs tracking-wider">EMAIL</Label>
-                  <Input type="email" className="rounded-none" value={email} onChange={(e) => setEmail(e.target.value)} required />
+                  <Label className="text-xs tracking-wider">Email</Label>
+                  <Input type="email" className="h-11 rounded-xl" value={email} onChange={(e) => setEmail(e.target.value)} required />
                 </div>
                 
                 <div className="space-y-2">
-                  <Label className="text-xs tracking-wider">PHONE</Label>
-                  <Input className="rounded-none" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+880 1XXX XXXXXX" required />
+                  <Label className="text-xs tracking-wider">Phone</Label>
+                  <Input className="h-11 rounded-xl" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+880 1XXX XXXXXX" required />
                 </div>
                 
                 <div className="space-y-2">
                   <Label className="text-xs tracking-wider">ADDRESS / STREET</Label>
-                  <Input className="rounded-none" value={street} onChange={(e) => setStreet(e.target.value)} placeholder="House/Road/Area address" required disabled={selectedAddressId !== "new" && selectedAddressId !== ""} />
+                  <Input className="h-11 rounded-xl" value={street} onChange={(e) => setStreet(e.target.value)} placeholder="House/Road/Area address" required disabled={selectedAddressId !== "new" && selectedAddressId !== ""} />
                 </div>
                 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -341,7 +351,7 @@ export default function CheckoutPage() {
                   <div className="space-y-2 sm:col-span-1">
                     <Label className="text-xs tracking-wider">DISTRICT / ZILLA</Label>
                     <select
-                      className="w-full border rounded-none p-2.5 text-xs bg-background focus:outline-none focus:border-brand"
+                      className="w-full border border-input h-11 rounded-xl px-3 text-sm bg-field text-field-foreground focus:outline-none focus:border-link"
                       value={city}
                       onChange={(e) => {
                         setCity(e.target.value);
@@ -362,12 +372,12 @@ export default function CheckoutPage() {
 
                   <div className="space-y-2">
                     <Label className="text-xs tracking-wider">DIVISION / REGION</Label>
-                    <Input className="rounded-none text-xs" value={state} onChange={(e) => setState(e.target.value)} placeholder="e.g. Dhaka Division" required disabled={selectedAddressId !== "new" && selectedAddressId !== ""} />
+                    <Input className="h-11 rounded-xl text-xs" value={state} onChange={(e) => setState(e.target.value)} placeholder="e.g. Dhaka Division" required disabled={selectedAddressId !== "new" && selectedAddressId !== ""} />
                   </div>
 
                   <div className="space-y-2">
                     <Label className="text-xs tracking-wider">ZIP / POSTAL CODE</Label>
-                    <Input className="rounded-none text-xs" value={zip} onChange={(e) => setZip(e.target.value)} placeholder="e.g. 1200" disabled={selectedAddressId !== "new" && selectedAddressId !== ""} />
+                    <Input className="h-11 rounded-xl text-xs" value={zip} onChange={(e) => setZip(e.target.value)} placeholder="e.g. 1200" disabled={selectedAddressId !== "new" && selectedAddressId !== ""} />
                   </div>
                 </div>
 
@@ -384,8 +394,8 @@ export default function CheckoutPage() {
                 </div>
 
                 <div className="space-y-2">
-                  <Label className="text-xs tracking-wider">COUNTRY</Label>
-                  <Input className="rounded-none" value={country} onChange={(e) => setCountry(e.target.value)} required disabled={selectedAddressId !== "new" && selectedAddressId !== ""} />
+                  <Label className="text-xs tracking-wider">Country</Label>
+                  <Input className="h-11 rounded-xl" value={country} onChange={(e) => setCountry(e.target.value)} required disabled={selectedAddressId !== "new" && selectedAddressId !== ""} />
                 </div>
 
                 {selectedAddressId === "new" && (
@@ -395,32 +405,32 @@ export default function CheckoutPage() {
                       id="saveAddress"
                       checked={saveAddress}
                       onChange={(e) => setSaveAddress(e.target.checked)}
-                      className="w-3 h-3 accent-black"
+                      className="w-3 h-3 accent-brand"
                     />
                     <Label htmlFor="saveAddress" className="text-xs cursor-pointer">Save this address to my profile</Label>
                   </div>
                 )}
 
-                <button type="submit" className="w-full bg-brand text-ivory text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors">
-                  CONTINUE TO PAYMENT
+                <button type="submit" className="w-full bg-brand text-ivory text-sm font-medium py-4 hover:bg-brand-hover transition-colors rounded-lg">
+                  Continue to payment
                 </button>
               </form>
             )}
 
             {step === 1 && (
               <form className="space-y-5" onSubmit={handlePaymentSubmit}>
-                <h2 className="text-sm font-medium tracking-wide">PAYMENT METHOD</h2>
+                <h2 className="text-base font-medium">Payment method</h2>
                 
                 <div className="space-y-3">
                   {/* Credit / Debit Card */}
-                  <div className="border border-border p-4">
+                  <div className="surface p-4 rounded-2xl">
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input
                         type="radio"
                         name="paymentMethod"
                         checked={paymentMethod === "card"}
                         onChange={() => setPaymentMethod("card")}
-                        className="w-4 h-4 accent-black"
+                        className="w-4 h-4 accent-brand"
                       />
                       <span className="text-sm font-semibold">Credit / Debit Card</span>
                     </label>
@@ -428,7 +438,7 @@ export default function CheckoutPage() {
                       <div className="space-y-3 pl-7 mt-4">
                         <Input
                           placeholder="Card number"
-                          className="rounded-none"
+                          className="h-11 rounded-xl"
                           value={cardNumber}
                           onChange={(e) => setCardNumber(e.target.value)}
                           required
@@ -436,14 +446,14 @@ export default function CheckoutPage() {
                         <div className="grid grid-cols-2 gap-3">
                           <Input
                             placeholder="MM/YY"
-                            className="rounded-none"
+                            className="h-11 rounded-xl"
                             value={cardExpiry}
                             onChange={(e) => setCardExpiry(e.target.value)}
                             required
                           />
                           <Input
                             placeholder="CVV"
-                            className="rounded-none"
+                            className="h-11 rounded-xl"
                             value={cardCvv}
                             onChange={(e) => setCardCvv(e.target.value)}
                             required
@@ -451,7 +461,7 @@ export default function CheckoutPage() {
                         </div>
                         <Input
                           placeholder="Name on card"
-                          className="rounded-none"
+                          className="h-11 rounded-xl"
                           value={cardName}
                           onChange={(e) => setCardName(e.target.value)}
                           required
@@ -461,14 +471,14 @@ export default function CheckoutPage() {
                   </div>
 
                   {/* Online Payment */}
-                  <div className="border border-border p-4">
+                  <div className="surface p-4 rounded-2xl">
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input
                         type="radio"
                         name="paymentMethod"
                         checked={paymentMethod === "online"}
                         onChange={() => setPaymentMethod("online")}
-                        className="w-4 h-4 accent-black"
+                        className="w-4 h-4 accent-brand"
                       />
                       <span className="text-sm font-semibold">Online Payment (Apple Pay, Google Pay, bKash / Nagad)</span>
                     </label>
@@ -480,14 +490,14 @@ export default function CheckoutPage() {
                   </div>
 
                   {/* Cash on Delivery */}
-                  <div className="border border-border p-4">
+                  <div className="surface p-4 rounded-2xl">
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input
                         type="radio"
                         name="paymentMethod"
                         checked={paymentMethod === "cod"}
                         onChange={() => setPaymentMethod("cod")}
-                        className="w-4 h-4 accent-black"
+                        className="w-4 h-4 accent-brand"
                       />
                       <span className="text-sm font-semibold">Cash on Delivery (COD)</span>
                     </label>
@@ -499,11 +509,11 @@ export default function CheckoutPage() {
                   </div>
                 </div>
                 <div className="flex gap-3">
-                  <button type="button" onClick={() => setStep(0)} className="flex-1 text-xs tracking-[0.2em] py-4 border border-border hover:border-foreground transition-colors">
-                    BACK
+                  <button type="button" onClick={() => setStep(0)} className="flex-1 text-sm py-4 border border-border hover:border-foreground transition-colors rounded-lg">
+                    Back
                   </button>
-                  <button type="submit" className="flex-1 bg-brand text-ivory text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors">
-                    REVIEW ORDER
+                  <button type="submit" className="flex-1 bg-brand text-ivory text-sm font-medium py-4 hover:bg-brand-hover transition-colors rounded-lg">
+                    Review order
                   </button>
                 </div>
               </form>
@@ -511,8 +521,8 @@ export default function CheckoutPage() {
 
             {step === 2 && (
               <div className="space-y-5">
-                <h2 className="text-sm font-medium tracking-wide">REVIEW YOUR ORDER</h2>
-                <div className="border border-border p-4 space-y-3">
+                <h2 className="text-base font-medium">Review your order</h2>
+                <div className="border border-border p-4 space-y-3 rounded-2xl">
                   {items.map((item) => (
                     <div key={item.productId} className="flex justify-between text-sm">
                       <span>{item.name} x {item.quantity}</span>
@@ -520,14 +530,14 @@ export default function CheckoutPage() {
                     </div>
                   ))}
                 </div>
-                <div className="border border-border p-4 space-y-2 text-xs">
+                <div className="border border-border p-4 space-y-2 text-xs rounded-2xl">
                   <h3 className="font-semibold uppercase tracking-wider">Shipping Address</h3>
                   <p className="font-medium">{firstName} {lastName}</p>
                   <p>{street}, {city}, {state} {zip}</p>
                   <p>{country}</p>
                   <p>Phone: {phone}</p>
                 </div>
-                <div className="border border-border p-4 space-y-2 text-xs">
+                <div className="border border-border p-4 space-y-2 text-xs rounded-2xl">
                   <h3 className="font-semibold uppercase tracking-wider">Delivery Charge & Payment</h3>
                   <p><span className="font-semibold">Delivery:</span> {getShippingLocationLabel(city)} — {formatPrice(shippingCost)}</p>
                   <p><span className="font-semibold">Payment:</span> {
@@ -536,13 +546,13 @@ export default function CheckoutPage() {
                   }</p>
                 </div>
                 <div className="flex gap-3">
-                  <button onClick={() => setStep(1)} className="flex-1 text-xs tracking-[0.2em] py-4 border border-border hover:border-foreground transition-colors">
-                    BACK
+                  <button onClick={() => setStep(1)} className="flex-1 text-sm py-4 border border-border hover:border-foreground transition-colors rounded-lg">
+                    Back
                   </button>
                   <button
                     onClick={handlePlaceOrder}
                     disabled={loading}
-                    className="flex-1 bg-brand text-ivory text-xs font-medium tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors disabled:opacity-50"
+                    className="flex-1 bg-brand text-ivory text-sm font-medium py-4 hover:bg-brand-hover transition-colors disabled:opacity-50 rounded-lg"
                   >
                     {loading ? "PLACING ORDER..." : "PLACE ORDER"}
                   </button>
@@ -552,8 +562,8 @@ export default function CheckoutPage() {
           </div>
 
           {/* Summary Sidebar */}
-          <div className="bg-muted p-6 h-fit border border-border/40 space-y-4">
-            <h3 className="text-sm font-medium tracking-wide border-b pb-3">ORDER SUMMARY</h3>
+          <div className="surface rounded-2xl p-6 h-fit space-y-4">
+            <h3 className="text-base font-medium border-b pb-3">Order summary</h3>
             <div className="space-y-2.5 text-sm">
               <div className="flex justify-between">
                 <span className="text-muted-foreground">Subtotal</span>
@@ -562,7 +572,7 @@ export default function CheckoutPage() {
               <div className="flex justify-between items-start text-xs">
                 <div>
                   <span className="text-muted-foreground block">Shipping</span>
-                  <span className="text-[10px] text-zinc-500 block">{city === "Dhaka" ? "Inside Dhaka" : "Outside Dhaka"}</span>
+                  <span className="text-[10px] text-muted-foreground block">{city === "Dhaka" ? "Inside Dhaka" : "Outside Dhaka"}</span>
                 </div>
                 <span className="font-medium">{formatPrice(shippingCost)}</span>
               </div>

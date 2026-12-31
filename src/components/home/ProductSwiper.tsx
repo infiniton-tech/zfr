@@ -67,12 +67,12 @@ export function ProductSwiper({ products }: ProductSwiperProps) {
   if (!products || products.length === 0) return null;
 
   return (
-    <section className="py-16 md:py-20 bg-neutral-50/50 border-t border-b border-border/40">
+    <section className="py-16 md:py-20 bg-muted/40 border-t border-b border-border/40">
       <div className="w-full px-4 md:px-12">
         {/* Section Header */}
         <div className="flex items-end justify-between mb-8">
           <div className="space-y-2">
-            <span className="text-[10px] tracking-[0.3em] font-semibold text-neutral-400 uppercase block">
+            <span className="text-[10px] tracking-[0.3em] font-semibold text-muted-foreground uppercase block">
               Discover More
             </span>
             <h2 className="text-xl md:text-2xl font-bold tracking-tight text-ink uppercase">
@@ -127,14 +127,14 @@ export function ProductSwiper({ products }: ProductSwiperProps) {
                         sizes="(max-width: 768px) 240px, 280px"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-xs text-neutral-400 uppercase">
+                      <div className="w-full h-full flex items-center justify-center text-xs text-muted-foreground uppercase">
                         No Image
                       </div>
                     )}
                     
                     {/* Hover look details indicator */}
                     <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-start p-4">
-                      <span className="bg-ivory text-brand text-[10px] font-semibold tracking-wider px-3 py-1.5 rounded-sm shadow-sm flex items-center gap-1 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 delay-75">
+                      <span className="bg-brand text-ivory text-[10px] font-semibold tracking-wider px-3 py-1.5 rounded-sm shadow-sm flex items-center gap-1 opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 delay-75">
                         VIEW PRODUCT
                         <ArrowRight className="w-3 h-3" />
                       </span>
@@ -143,11 +143,11 @@ export function ProductSwiper({ products }: ProductSwiperProps) {
 
                   {/* Info details */}
                   <div className="space-y-1 text-left px-1">
-                    <h3 className="text-xs font-semibold text-ink/85 tracking-wide truncate group-hover:text-brand transition-colors">
+                    <h3 className="text-xs font-semibold text-ink/85 tracking-wide truncate group-hover:text-link transition-colors">
                       {product.name}
                     </h3>
                     <div className="flex items-center justify-between text-xs">
-                      <span className="font-mono text-neutral-400 text-[10px]">{product.sku}</span>
+                      <span className="font-mono text-muted-foreground text-[10px]">{product.sku}</span>
                       <span className="font-bold text-ink">{formatPrice(product.price)}</span>
                     </div>
                   </div>

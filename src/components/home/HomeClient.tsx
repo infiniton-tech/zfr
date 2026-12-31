@@ -107,7 +107,7 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
     // Filter out generic top-level parent container "clothing-man" so subcategories (Panjabi, Shirts, Pants, T-shirts, Trousers, Jeans, Shoes, Accessories) show clearly
     const subCategories = categoryList.filter((c: CategoryInfo) => c.slug !== "clothing-man" && c.slug !== "clothing");
 
-    return [{ name: "ALL", slug: "all" }, ...subCategories];
+    return [{ name: "All", slug: "all" }, ...subCategories];
   }, [allCategories, products]);
 
   const activeTab = tabs.find((t) => t.slug === activeSlug) ?? tabs[0];
@@ -143,11 +143,11 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
 
   // Shared Category Pills Component
   const CategoryPills = ({ isMobile = false }: { isMobile?: boolean }) => (
-    <div className={`${isMobile ? "px-3" : "px-6 md:px-12"} py-4 flex flex-col items-center justify-center gap-2.5 w-full`}>
+    <div className={`${isMobile ? "px-4" : "px-6 md:px-12"} pt-5 pb-2 flex flex-col gap-2.5 w-full`}>
       <div className="w-full max-w-full">
         <div
           ref={isMobile ? tabsRef : undefined}
-          className="flex items-center gap-2.5 overflow-x-auto scrollbar-none scroll-smooth max-w-full pb-1.5 px-1 snap-x snap-mandatory"
+          className="flex items-center gap-2.5 overflow-x-auto scrollbar-none scroll-smooth max-w-full pb-1.5 snap-x snap-mandatory"
         >
           {tabs.map((tab) => {
             const isActive = activeTab?.slug === tab.slug;
@@ -155,10 +155,10 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
               <button
                 key={tab.slug}
                 onClick={() => setActiveSlug(tab.slug)}
-                className={`snap-start px-5 py-2 rounded-full text-[11px] font-medium tracking-wider whitespace-nowrap transition-all duration-300 ${
+                className={`snap-start px-5 py-2 rounded-full text-sm whitespace-nowrap transition-colors duration-200 ${
                   isActive
-                    ? "bg-brand text-ivory border border-brand shadow-md shadow-black/10 scale-102 font-bold"
-                    : "bg-ivory text-neutral-700 border border-border hover:border-brand hover:text-brand"
+                    ? "bg-ivory text-green font-medium"
+                    : "bg-secondary text-ivory hover:bg-secondary/70"
                 }`}
               >
                 {tab.name}
@@ -172,13 +172,16 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
 
   // Shared Product Grid Component
   const ProductGrid = ({ isMobile = false }: { isMobile?: boolean }) => (
-    <div className={isMobile ? "px-3" : "px-6 md:px-12"}>
+    <div className={isMobile ? "px-4" : "px-6 md:px-12"}>
+      <h2 className="text-lg md:text-xl text-sage mt-3 mb-4">
+        {!activeTab || activeTab.slug === "all" ? "Best sellers" : activeTab.name}
+      </h2>
       {filteredProducts.length === 0 ? (
-        <div className="text-center py-12 text-sm text-neutral-400">
+        <div className="text-center py-12 text-sm text-muted-foreground rounded-2xl bg-muted">
           No products found in this category.
         </div>
       ) : (
-        <div className={`grid ${isMobile ? "grid-cols-2 gap-3" : "grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-x-5 gap-y-8"}`}>
+        <div className={`grid ${isMobile ? "grid-cols-2 gap-3" : "grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-5"}`}>
           {filteredProducts.map((product) => (
             <ProductCard key={product._id} product={product} />
           ))}
@@ -190,7 +193,7 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
   return (
     <>
       {/* MOBILE HOME PAGE */}
-      <div className="block md:hidden bg-background min-h-screen pb-20">
+      <div className="block md:hidden bg-background min-h-screen pt-[56px] pb-20">
         {trendingAboveHero && <TrendingGrid initialCategories={trending} />}
         <HeroSlider heroes={heroes} compact />
         <CategoryPills isMobile />
@@ -199,9 +202,9 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
           <div className="mt-8 mb-12 flex justify-center px-4">
             <Link
               href={viewAllHref}
-              className="px-10 py-3.5 border border-border text-xs font-semibold tracking-[0.2em] text-ink/85 hover:border-brand hover:text-brand uppercase transition-colors rounded-sm"
+              className="px-10 py-3 rounded-xl border-2 border-ivory text-base text-ivory hover:bg-ivory hover:text-green transition-colors"
             >
-              VIEW ALL
+              View all
             </Link>
           </div>
         )}
@@ -212,7 +215,7 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
       </div>
 
       {/* DESKTOP HOME PAGE */}
-      <div className="hidden md:block">
+      <div className="hidden md:block pt-[56px]">
         {trendingAboveHero && <TrendingGrid initialCategories={trending} />}
         <HeroSlider heroes={heroes} />
         <CategoryPills />
@@ -221,9 +224,9 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
           <div className="mt-10 mb-16 flex justify-center px-6 md:px-12">
             <Link
               href={viewAllHref}
-              className="px-10 py-3.5 border border-border text-xs font-semibold tracking-[0.2em] text-ink/85 hover:border-brand hover:text-brand uppercase transition-colors rounded-sm"
+              className="px-10 py-3 rounded-xl border-2 border-ivory text-base text-ivory hover:bg-ivory hover:text-green transition-colors"
             >
-              VIEW ALL
+              View all
             </Link>
           </div>
         )}

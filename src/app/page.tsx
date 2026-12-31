@@ -35,7 +35,7 @@ async function getTrendingCategories() {
 
     if (items && items.length > 0) {
       return items.map((item: any) => ({
-        name: item.name.toUpperCase(),
+        name: item.name,
         slug: item.ctaLink.replace(/^\//, ""),
         image: item.image,
       }));
@@ -47,7 +47,7 @@ async function getTrendingCategories() {
 
     if (products && products.length > 0) {
       return products.map((p: any) => ({
-        name: p.name.toUpperCase(),
+        name: p.name,
         slug: `product/${p.slug}`,
         image: p.images[0],
       }));

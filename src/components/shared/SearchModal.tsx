@@ -72,7 +72,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   router.push(`/search?q=${encodeURIComponent(term)}`);
                   onClose();
                 }}
-                className="px-4 py-2 text-xs border border-border hover:border-foreground transition-colors"
+                className="px-4 py-2 text-xs border border-border hover:border-foreground transition-colors rounded-lg"
               >
                 {term}
               </button>

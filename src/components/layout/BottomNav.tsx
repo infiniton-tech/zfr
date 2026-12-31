@@ -54,11 +54,11 @@ export function BottomNav() {
   if (!mounted) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-40 bg-ivory/95 backdrop-blur-md border-t border-border h-[64px] flex items-center justify-around px-2 md:hidden shadow-[0_-4px_16px_rgba(0,0,0,0.08)] pb-safe">
+    <div className="fixed bottom-0 left-0 right-0 z-40 surface border-t border-border h-[64px] flex items-center justify-around px-2 md:hidden shadow-[0_-4px_16px_rgba(0,0,0,0.08)] pb-safe">
       
       {/* Category (Trigger Sidebar Sheet) */}
       <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
-        <SheetTrigger className="flex flex-col items-center justify-center flex-1 h-full text-[10px] font-medium text-neutral-600 hover:text-brand transition-colors focus:outline-none">
+        <SheetTrigger className="flex flex-col items-center justify-center flex-1 h-full text-[10px] font-medium text-muted-foreground hover:text-link transition-colors focus:outline-none">
           <Menu className="w-5 h-5 mb-0.5 text-ink/85" />
           <span>Category</span>
         </SheetTrigger>
@@ -68,7 +68,7 @@ export function BottomNav() {
       {/* Contact (Trigger Contact Dialog/Popup) */}
       <button 
         onClick={() => setContactOpen(true)}
-        className="flex flex-col items-center justify-center flex-1 h-full text-[10px] font-medium text-neutral-600 hover:text-brand transition-colors focus:outline-none"
+        className="flex flex-col items-center justify-center flex-1 h-full text-[10px] font-medium text-muted-foreground hover:text-link transition-colors focus:outline-none"
       >
         <Phone className="w-5 h-5 mb-0.5 text-ink/85" />
         <span>Contact</span>
@@ -84,7 +84,7 @@ export function BottomNav() {
 
       {/* Cart (Trigger Cart Sheet) */}
       <Sheet open={cartOpen} onOpenChange={setCartOpen}>
-        <SheetTrigger className="flex flex-col items-center justify-center flex-1 h-full text-[10px] font-medium text-neutral-600 hover:text-brand transition-colors focus:outline-none relative">
+        <SheetTrigger className="flex flex-col items-center justify-center flex-1 h-full text-[10px] font-medium text-muted-foreground hover:text-link transition-colors focus:outline-none relative">
           <div className="relative">
             <ShoppingBag className="w-5 h-5 mb-0.5 text-ink/85" />
             {count > 0 && (
@@ -98,18 +98,18 @@ export function BottomNav() {
         
         <SheetContent side="right" className="w-full sm:w-[420px] p-0 z-[100]">
           <SheetHeader className="px-6 py-4 border-b border-border">
-            <SheetTitle className="text-sm font-medium tracking-wide">SHOPPING BAG ({count})</SheetTitle>
+            <SheetTitle className="text-base font-medium">Shopping bag ({count})</SheetTitle>
           </SheetHeader>
 
           {items.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-[calc(100vh-120px)] px-6">
-              <ShoppingBag className="w-12 h-12 text-neutral-300 mb-4" />
-              <p className="text-sm text-neutral-500 mb-6">Your cart is empty</p>
+              <ShoppingBag className="w-12 h-12 text-muted-foreground mb-4" />
+              <p className="text-sm text-muted-foreground mb-6">Your cart is empty</p>
               <button
                 onClick={() => setCartOpen(false)}
-                className="bg-brand text-ivory text-xs font-semibold tracking-[0.2em] px-8 py-3 hover:bg-brand-hover transition-colors"
+                className="bg-brand text-ivory text-sm font-medium px-8 py-3 hover:bg-brand-hover transition-colors rounded-lg"
               >
-                CONTINUE SHOPPING
+                Continue shopping
               </button>
             </div>
           ) : (
@@ -123,7 +123,7 @@ export function BottomNav() {
                     <div className="flex-1 flex flex-col justify-between">
                       <div>
                         <h3 className="text-xs font-medium text-ink/85">{item.name}</h3>
-                        <p className="text-[10px] text-neutral-500 mt-0.5">
+                        <p className="text-[10px] text-muted-foreground mt-0.5">
                           {item.color && `${item.color} / `}{item.size && `Size ${item.size}`}
                         </p>
                         <p className="text-xs font-bold text-ink mt-1">{formatPrice(item.price)}</p>
@@ -134,19 +134,19 @@ export function BottomNav() {
                             onClick={() => updateQuantity(item.productId, item.quantity - 1)}
                             className="p-1 hover:bg-muted transition-colors"
                           >
-                            <Minus className="w-3 h-3 text-neutral-500" />
+                            <Minus className="w-3 h-3 text-muted-foreground" />
                           </button>
                           <span className="px-2 text-xs font-mono">{item.quantity}</span>
                           <button
                             onClick={() => updateQuantity(item.productId, item.quantity + 1)}
                             className="p-1 hover:bg-muted transition-colors"
                           >
-                            <Plus className="w-3 h-3 text-neutral-500" />
+                            <Plus className="w-3 h-3 text-muted-foreground" />
                           </button>
                         </div>
                         <button
                           onClick={() => removeItem(item.productId)}
-                          className="p-1 text-neutral-400 hover:text-red-600 transition-colors"
+                          className="p-1 text-muted-foreground hover:text-danger transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -158,22 +158,22 @@ export function BottomNav() {
 
               <div className="border-t border-border p-6 space-y-3">
                 <div className="flex justify-between text-sm">
-                  <span className="text-neutral-500">Subtotal</span>
+                  <span className="text-muted-foreground">Subtotal</span>
                   <span className="font-bold">{formatPrice(total)}</span>
                 </div>
                 <Link
                   href="/checkout"
                   onClick={() => setCartOpen(false)}
-                  className="block w-full bg-brand text-ivory text-center text-xs font-semibold tracking-[0.2em] py-4 hover:bg-brand-hover transition-colors"
+                  className="block w-full bg-brand text-ivory text-center text-sm font-medium py-4 hover:bg-brand-hover transition-colors rounded-lg"
                 >
-                  CHECKOUT
+                  Checkout
                 </Link>
                 <Link
                   href="/cart"
                   onClick={() => setCartOpen(false)}
-                  className="block w-full text-center text-xs tracking-[0.2em] py-3 border border-border hover:border-brand transition-colors"
+                  className="block w-full text-center text-sm py-3 border border-border hover:border-link transition-colors rounded-lg"
                 >
-                  VIEW CART
+                  View cart
                 </Link>
               </div>
             </div>
@@ -184,20 +184,20 @@ export function BottomNav() {
       {/* Login / Profile */}
       <Link 
         href={session ? "/profile" : "/login"}
-        className="flex flex-col items-center justify-center flex-1 h-full text-[10px] font-medium text-neutral-500 hover:text-brand transition-colors focus:outline-none"
+        className="flex flex-col items-center justify-center flex-1 h-full text-[10px] font-medium text-muted-foreground hover:text-link transition-colors focus:outline-none"
       >
-        <User className="w-5 h-5 mb-0.5 text-neutral-700" />
+        <User className="w-5 h-5 mb-0.5 text-ink/85" />
         <span>{session ? "Profile" : "Login"}</span>
       </Link>
 
       {/* Contact Info Modal */}
       {contactOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-          <div className="bg-background rounded-xl p-6 max-w-sm w-full border border-border shadow-2xl relative">
+          <div className="surface rounded-2xl p-6 max-w-sm w-full border border-border shadow-2xl relative">
             <h3 className="text-base font-bold text-ink mb-1 uppercase tracking-wider">ZFR Contact & Social</h3>
-            <p className="text-xs text-neutral-500 mb-4">Official Customer Support & Social Channels</p>
+            <p className="text-xs text-muted-foreground mb-4">Official Customer Support & Social Channels</p>
             
-            <div className="space-y-3 text-xs text-neutral-700">
+            <div className="space-y-3 text-xs text-ink/85">
               <a
                 href="https://wa.me/8801616764344"
                 target="_blank"
@@ -215,7 +215,7 @@ export function BottomNav() {
                 href="mailto:zfr3611@gmail.com"
                 className="flex items-center gap-3 p-2.5 bg-ivory rounded-lg text-ink/85 hover:bg-muted transition-colors border border-border"
               >
-                <span className="font-semibold text-neutral-500">Email:</span>
+                <span className="font-semibold text-muted-foreground">Email:</span>
                 <span className="font-medium text-ink">zfr3611@gmail.com</span>
               </a>
 

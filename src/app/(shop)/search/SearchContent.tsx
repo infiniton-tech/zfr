@@ -53,7 +53,7 @@ export function SearchContent() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {Array.from({ length: 8 }).map((_, i) => (
               <div key={i} className="animate-pulse">
-                <div className="aspect-[3/4] bg-muted mb-3" />
+                <div className="aspect-[3/4] bg-muted mb-3 rounded-xl" />
                 <div className="h-3 bg-muted w-3/4 mb-2" />
                 <div className="h-3 bg-muted w-1/2" />
               </div>

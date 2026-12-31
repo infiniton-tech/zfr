@@ -32,7 +32,7 @@ export function CommunitySection() {
   if (loading || looks.length === 0) return null;
 
   return (
-    <section className="relative py-12 md:py-16">
+    <section className="relative py-12 md:py-16 mx-4 md:mx-12 my-8 rounded-2xl overflow-hidden">
       {/* Background Grid */}
       <div className="absolute inset-0 grid grid-cols-5 grid-rows-2 gap-0.5">
         {looks.map((look, i) => (
@@ -46,7 +46,7 @@ export function CommunitySection() {
             />
           </div>
         ))}
-        <div className="absolute inset-0 bg-black/30" />
+        <div className="absolute inset-0 bg-green-deep/60" />
       </div>
 
       {/* Content */}
@@ -57,9 +57,9 @@ export function CommunitySection() {
         </p>
         <Link
           href="/looks"
-          className="inline-block bg-ivory text-brand text-xs font-medium tracking-[0.2em] px-8 py-3 hover:bg-brand hover:text-ivory transition-colors duration-300"
+          className="inline-block bg-brand hover:bg-brand-hover text-ivory text-base px-8 py-3 rounded-xl transition-colors"
         >
-          SEE MORE LOOKS
+          See more looks
         </Link>
       </div>
     </section>

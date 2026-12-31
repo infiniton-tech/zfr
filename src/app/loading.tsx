@@ -1,35 +1,13 @@
-import { Logo } from "@/components/shared/Logo";
+import { LogoLoader } from "@/components/shared/LogoLoader";
 
 export default function RootLoading() {
   return (
     <div
-      className="fixed inset-0 z-[9999] flex select-none flex-col items-center justify-between bg-brand-fabric px-6 py-16 text-ivory"
-      style={{ backgroundColor: "#0f0d0d" }}
+      className="fixed inset-0 z-[9999] flex select-none flex-col items-center justify-center bg-brand-fabric px-6 text-ivory"
       role="status"
-      aria-label="Loading ZFR"
+      aria-label="Loading"
     >
-      <div className="text-[10px] font-light uppercase tracking-[0.4em] text-ivory/60 md:text-xs">
-        DHAKA • EST. 2026
-      </div>
-
-      <div className="flex flex-col items-center gap-6 text-center">
-        <Logo className="h-14 animate-pulse text-ivory drop-shadow-[0_15px_35px_rgba(246,241,231,0.2)] sm:h-20 md:h-24" />
-
-        <div className="my-1 h-px w-20 bg-gradient-to-r from-transparent via-ivory/50 to-transparent" />
-
-        <p className="text-xs font-light uppercase tracking-[0.4em] text-ivory/80 md:text-sm">
-          From Bengal, For the World
-        </p>
-      </div>
-
-      <div className="flex flex-col items-center gap-3">
-        <div className="relative h-0.5 w-40 overflow-hidden rounded-full bg-ivory/15">
-          <div className="h-full w-full animate-pulse rounded-full bg-ivory" />
-        </div>
-        <span className="text-[9px] uppercase tracking-[0.25em] text-ivory/50">
-          Welcome to ZFR
-        </span>
-      </div>
+      <LogoLoader loop className="h-20 sm:h-24 md:h-28" />
     </div>
   );
 }

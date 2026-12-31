@@ -25,7 +25,6 @@ export function Header() {
   const [navItems, setNavItems] = useState<any[]>([]);
   const [isMobile, setIsMobile] = useState(false);
   const pathname = usePathname();
-  const isHome = pathname === "/";
   const { data: session, status } = useSession();
 
   // Extract gender from the first path segment if it matches one of the departments
@@ -94,103 +93,80 @@ export function Header() {
     fetchNavItems();
   }, [activeGender]);
 
-  // Background: transparent on home (always) + mobile (all pages) when not scrolled
-  const isTransparentBg = (isHome && !scrolled) || (isMobile && !scrolled);
-  // White text/logo: only on home page (hero provides dark background)
-  const useLightColors = isHome && !scrolled;
-
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isTransparentBg
-            ? `bg-transparent border-none shadow-none ${useLightColors ? "text-ivory" : "text-brand"}`
-            : "bg-ivory text-brand shadow-sm border-b border-border"
+        className={`fixed top-0 left-0 right-0 z-50 bg-background text-ivory border-b-2 border-brand transition-shadow duration-300 ${
+          scrolled ? "shadow-lg shadow-black/20" : ""
         }`}
       >
         {/* Mobile Header Layout */}
-        <div className="flex md:hidden items-center justify-between px-4 h-[56px] w-full">
-          {/* Left: Search Trigger (icon in a circle container) */}
-          <button
-            onClick={() => setSearchOpen(true)}
-            className={`w-9 h-9 rounded-full transition-colors flex items-center justify-center focus:outline-none ${
-              useLightColors
-                ? "bg-ivory/20 hover:bg-ivory/30 text-ivory"
-                : isTransparentBg
-                  ? "bg-black/10 hover:bg-black/20 text-brand"
-                  : "bg-muted hover:bg-border text-brand"
-            }`}
-            aria-label="Search"
-          >
-            <Search className="w-4 h-4" />
-          </button>
-
-          {/* Center: Logo */}
-          <Link href="/" className="flex items-center justify-center" aria-label="ZFR home">
-            <Logo className="h-[18px] transition-colors duration-300" />
+        <div className="flex md:hidden items-center justify-between px-4 h-[54px] w-full">
+          {/* Left: Logo */}
+          <Link href="/" className="flex items-center" aria-label="ZFR home">
+            <Logo className="h-[22px]" />
           </Link>
 
-          {/* Right: Hamburger Menu (opens SidebarNav sheet) */}
-          <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
-            <SheetTrigger
-              className={`p-2 hover:opacity-75 transition-opacity focus:outline-none ${
-                useLightColors ? "text-ivory" : "text-brand"
-              }`}
-              aria-label="Open menu"
+          {/* Right: Search, Cart, Menu */}
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setSearchOpen(true)}
+              className="p-2 hover:opacity-75 transition-opacity focus:outline-none"
+              aria-label="Search"
             >
-              <Menu className="w-5 h-5" />
-            </SheetTrigger>
-            <SidebarNav onClose={() => setSidebarOpen(false)} />
-          </Sheet>
-        </div>
-
-        {/* Desktop Header Layout */}
-        <div className="hidden md:flex items-center justify-between px-6 h-[56px]">
-          {/* Left: Hamburger + Nav */}
-          <div className="flex items-center gap-4">
+              <Search className="w-5 h-5" />
+            </button>
+            {isMobile && <CartDrawer />}
             <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
               <SheetTrigger
-                className={`p-1 hover:opacity-70 transition-opacity ${
-                  useLightColors ? "text-ivory" : "text-brand"
-                }`}
+                className="p-2 hover:opacity-75 transition-opacity focus:outline-none"
                 aria-label="Open menu"
               >
                 <Menu className="w-5 h-5" />
               </SheetTrigger>
-              <SidebarNav onClose={() => setSidebarOpen(false)} />
+              {isMobile && <SidebarNav onClose={() => setSidebarOpen(false)} />}
             </Sheet>
+          </div>
+        </div>
 
-            <nav className={`hidden md:flex items-center gap-4 text-xs font-medium tracking-wider uppercase ${
-              useLightColors ? "text-ivory" : "text-brand"
-            }`}>
+        {/* Desktop Header Layout */}
+        <div className="hidden md:flex items-center justify-between px-6 lg:px-12 h-[54px]">
+          {/* Left: Logo + Nav */}
+          <div className="flex items-center gap-8">
+            <Link href="/" aria-label="ZFR home">
+              <Logo className="h-6" />
+            </Link>
+
+            <nav className="flex items-center gap-1 text-sm">
               {navItems.map((item) => (
-                <Link key={item._id} href={normalizeHref(item.href)} className="hover:opacity-70 transition-opacity">
+                <Link
+                  key={item._id}
+                  href={normalizeHref(item.href)}
+                  className="px-3 py-1.5 rounded-full text-ivory/90 hover:bg-secondary hover:text-ivory transition-colors"
+                >
                   {item.label}
                 </Link>
               ))}
             </nav>
           </div>
 
-          {/* Center: Logo */}
-          <Link href="/" className="absolute left-1/2 -translate-x-1/2" aria-label="ZFR home">
-            <h1>
-              <Logo className="h-5 transition-colors duration-300" />
-            </h1>
-          </Link>
-
           {/* Right: Icons */}
-          <div className={`flex items-center gap-3 ${useLightColors ? "text-ivory" : "text-brand"}`}>
+          <div className="flex items-center gap-3">
+            <Sheet open={sidebarOpen} onOpenChange={setSidebarOpen}>
+              <SheetTrigger className="p-1 hover:opacity-70 transition-opacity" aria-label="Open menu">
+                <Menu className="w-5 h-5" />
+              </SheetTrigger>
+              {!isMobile && <SidebarNav onClose={() => setSidebarOpen(false)} />}
+            </Sheet>
+
             <button onClick={() => setSearchOpen(true)} className="p-1 hover:opacity-70 transition-opacity" aria-label="Search">
               <Search className="w-5 h-5" />
             </button>
 
             {status === "authenticated" && session?.user ? (
-              <div className="flex items-center gap-1.5 md:gap-3">
-                <Link href="/profile" className="hidden md:inline text-xs font-medium tracking-wider hover:opacity-70 transition-opacity">
+              <div className="flex items-center gap-3">
+                <Link href="/profile" className="text-sm hover:opacity-70 transition-opacity">
                   {session.user.name}
-                </Link>
-                <Link href="/profile" className="md:hidden p-1 hover:opacity-70 transition-opacity" aria-label="Profile">
-                  <User className="w-5 h-5" />
                 </Link>
                 <button
                   onClick={() => signOut({ callbackUrl: "/" })}
@@ -206,7 +182,7 @@ export function Header() {
               </Link>
             )}
 
-            <CartDrawer />
+            {!isMobile && <CartDrawer />}
           </div>
         </div>
       </header>

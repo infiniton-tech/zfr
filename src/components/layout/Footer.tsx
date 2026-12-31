@@ -28,7 +28,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 
 export function Footer() {
   return (
-    <footer className="bg-brand-fabric text-ivory">
+    <footer className="bg-green-deep text-ivory">
       {/* Main Footer */}
       <div className="px-6 md:px-12 py-14 md:py-20">
         <div className="max-w-7xl mx-auto">
@@ -107,7 +107,7 @@ export function Footer() {
                   href="https://wa.me/8801616764344"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 tracking-wider uppercase transition-colors ml-1"
+                  className="text-xs font-semibold text-sage hover:text-ivory transition-colors ml-1"
                 >
                   WhatsApp: +880 1616-764344
                 </a>
@@ -116,7 +116,7 @@ export function Footer() {
 
             {/* Quick Links Column */}
             <div className="md:col-span-3 md:col-start-7">
-              <h3 className="text-[11px] font-medium tracking-[0.15em] uppercase text-ivory/50 mb-5">
+              <h3 className="text-sm text-sage mb-5">
                 Navigation
               </h3>
               <ul className="space-y-3">
@@ -135,7 +135,7 @@ export function Footer() {
 
             {/* Newsletter Column */}
             <div className="md:col-span-4">
-              <h3 className="text-[11px] font-medium tracking-[0.15em] uppercase text-ivory/50 mb-5">
+              <h3 className="text-sm text-sage mb-5">
                 Newsletter
               </h3>
               <p className="text-sm text-ivory/60 mb-4 leading-relaxed">
@@ -185,6 +185,14 @@ export function Footer() {
               Dhaka, Bangladesh
             </p>
           </div>
+        </div>
+      </div>
+      {/* Campaign strip */}
+      <div className="relative h-9 bg-brand overflow-hidden text-[10px] font-medium tracking-[0.18em] uppercase text-ivory">
+        <div className="absolute inset-y-0 left-0 w-1/2 bg-[#0a7a3d] [clip-path:polygon(0_0,100%_0,calc(100%-14px)_100%,0_100%)]" />
+        <div className="relative h-full px-6 md:px-12 flex items-center justify-between">
+          <span>From Bengal, for the world</span>
+          <span>zfrbd.com</span>
         </div>
       </div>
     </footer>
