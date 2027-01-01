@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { HeroSection } from "./HeroSection";
 import { normalizeHref } from "@/lib/utils";
 
@@ -25,36 +25,82 @@ interface HeroSliderProps {
 
 export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroSliderProps) {
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const touchStartX = useRef<number | null>(null);
+  const [held, setHeld] = useState(false);
+  const [userPaused, setUserPaused] = useState(false);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
+  const suppressClick = useRef(false);
 
   const count = heroes.length;
 
+  // Slides sit side by side in a scroll-snap track, so a finger swipe is
+  // the browser's own scrolling; buttons and autoplay scroll it smoothly.
   const goTo = useCallback(
-    (i: number) => setIndex(((i % count) + count) % count),
+    (i: number) => {
+      const el = trackRef.current;
+      if (!el || count === 0) return;
+      const n = ((i % count) + count) % count;
+      el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
+    },
     [count]
   );
 
-  useEffect(() => {
-    if (count <= 1 || paused) return;
-    const timer = setInterval(() => {
-      setIndex((i) => (i + 1) % count);
-    }, intervalMs);
-    return () => clearInterval(timer);
-  }, [count, paused, intervalMs]);
-
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-    setPaused(true);
+  const handleScroll = () => {
+    const el = trackRef.current;
+    if (!el || el.clientWidth === 0) return;
+    const i = Math.round(el.scrollLeft / el.clientWidth);
+    if (i !== index) setIndex(i);
   };
 
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    if (touchStartX.current !== null) {
-      const delta = e.changedTouches[0].clientX - touchStartX.current;
-      if (Math.abs(delta) > 50) goTo(index + (delta < 0 ? 1 : -1));
-      touchStartX.current = null;
+  useEffect(() => {
+    if (count <= 1 || held || userPaused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setTimeout(() => goTo(index + 1), intervalMs);
+    return () => clearTimeout(timer);
+  }, [count, held, userPaused, index, intervalMs, goTo]);
+
+  // Mouse drag (touch uses native scrolling)
+  const handlePointerDown = (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse" || e.button !== 0 || !trackRef.current) return;
+    drag.current = { x: e.clientX, left: trackRef.current.scrollLeft, moved: false };
+    suppressClick.current = false;
+  };
+
+  const handlePointerMove = (e: React.PointerEvent) => {
+    const el = trackRef.current;
+    const d = drag.current;
+    if (!el || !d) return;
+    const delta = e.clientX - d.x;
+    if (!d.moved && Math.abs(delta) < 6) return;
+    if (!d.moved) {
+      d.moved = true;
+      suppressClick.current = true;
+      el.style.scrollSnapType = "none";
     }
-    setPaused(false);
+    el.scrollLeft = d.left - delta;
+  };
+
+  const endDrag = () => {
+    const el = trackRef.current;
+    const d = drag.current;
+    drag.current = null;
+    if (!el || !d || !d.moved) return;
+    const moved = el.scrollLeft - d.left;
+    const start = Math.round(d.left / el.clientWidth);
+    const target = Math.abs(moved) > el.clientWidth * 0.15 ? start + (moved > 0 ? 1 : -1) : start;
+    const n = Math.max(0, Math.min(count - 1, target));
+    el.scrollTo({ left: n * el.clientWidth, behavior: "smooth" });
+    setTimeout(() => {
+      el.style.scrollSnapType = "";
+    }, 500);
+  };
+
+  const handleClickCapture = (e: React.MouseEvent) => {
+    if (suppressClick.current) {
+      e.preventDefault();
+      e.stopPropagation();
+      suppressClick.current = false;
+    }
   };
 
   // No hero configured in the admin yet — show the brand panel
@@ -85,28 +131,37 @@ export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroS
     <div className={compact ? "px-4 pt-4" : "px-6 md:px-12 pt-6"}>
     <div
       className={`relative w-full overflow-hidden rounded-2xl bg-green-deep ${compact ? "aspect-[4/5] sm:aspect-[3/4] min-h-[400px] max-h-[560px]" : "h-[calc(100vh-140px)] min-h-[420px]"}`}
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
+      onMouseEnter={() => setHeld(true)}
+      onMouseLeave={() => {
+        setHeld(false);
+        endDrag();
+      }}
+      onTouchStart={() => setHeld(true)}
+      onTouchEnd={() => setHeld(false)}
+      onTouchCancel={() => setHeld(false)}
     >
+      <div
+        ref={trackRef}
+        onScroll={handleScroll}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={endDrag}
+        onClickCapture={handleClickCapture}
+        onDragStart={(e) => e.preventDefault()}
+        className={`flex h-full w-full overflow-x-auto overscroll-x-contain snap-x snap-mandatory scrollbar-none select-none ${count > 1 ? "cursor-grab active:cursor-grabbing" : ""}`}
+      >
       {heroes.map((hero, i) => {
-        const active = i === index;
         return (
           <div
             key={i}
-            className={`absolute inset-0 transition-all duration-1000 ease-in-out transform ${
-              active
-                ? "opacity-100 z-10 scale-100 pointer-events-auto"
-                : "opacity-0 z-0 scale-103 pointer-events-none"
-            }`}
-            aria-hidden={!active}
+            className="relative h-full w-full shrink-0 snap-center snap-always"
           >
             {compact ? (
               <Link href={normalizeHref(hero.ctaLink)} className="block relative w-full h-full">
                 <img
                   src={hero.leftImage || hero.image}
                   alt={hero.title}
+                  draggable={false}
                   className="object-cover w-full h-full"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-black/20 pointer-events-none" />
@@ -140,6 +195,7 @@ export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroS
           </div>
         );
       })}
+      </div>
 
       {count > 1 && (
         <>
@@ -165,6 +221,13 @@ export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroS
 
           {/* Dots */}
           <div className={`absolute inset-x-0 z-20 flex items-center justify-center gap-2 ${compact ? "bottom-3" : "bottom-6"}`}>
+            <button
+              onClick={() => setUserPaused((p) => !p)}
+              className="mr-1 flex h-6 w-6 items-center justify-center rounded-full text-ivory hover:bg-ivory/20 transition-colors"
+              aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
+            >
+              {userPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
+            </button>
             {heroes.map((_, i) => (
               <button
                 key={i}
