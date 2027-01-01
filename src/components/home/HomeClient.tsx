@@ -1,19 +1,19 @@
 "use client";
 
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 import { HeroSlider } from "./HeroSlider";
 import { TrendingGrid } from "./TrendingGrid";
-import { ProductSwiper } from "./ProductSwiper";
+import { CategoryShowcase } from "./CategoryShowcase";
 import { CommunitySection } from "./CommunitySection";
 import { ProductCard } from "@/components/product/ProductCard";
-import { formatPrice } from "@/lib/utils";
 
 interface CategoryInfo {
   name: string;
   slug: string;
   gender?: string;
+  image?: string;
 }
 
 interface Product {
@@ -40,13 +40,9 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
   const trendingBelowHero = position === "below-heroes" || position === "between-heroes";
   const trendingBelowProducts = !trendingAboveHero && !trendingBelowHero;
 
-  const [activeSlug, setActiveSlug] = useState<string | null>(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [allCategories, setAllCategories] = useState<CategoryInfo[]>([]);
-
-  const tabsRef = useRef<HTMLDivElement>(null);
-  const [showScrollHint, setShowScrollHint] = useState(true);
 
   // Fetch all categories from backend (including subcategories)
   useEffect(() => {
@@ -59,6 +55,7 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
           name: cat.name,
           slug: cat.slug,
           gender: cat.gender,
+          image: cat.image,
         }));
         setAllCategories(mapped);
       } catch {
@@ -89,8 +86,8 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  // Derive tabs from backend categories or products so all categories show cleanly
-  const tabs = useMemo(() => {
+  // Category tiles come from backend categories, falling back to those found on products
+  const showcaseCategories = useMemo(() => {
     const productCategoriesMap = new Map<string, CategoryInfo>();
 
     products.forEach((p) => {
@@ -107,82 +104,22 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
     // Filter out generic top-level parent container "clothing-man" so subcategories (Panjabi, Shirts, Pants, T-shirts, Trousers, Jeans, Shoes, Accessories) show clearly
     const subCategories = categoryList.filter((c: CategoryInfo) => c.slug !== "clothing-man" && c.slug !== "clothing");
 
-    return [{ name: "All", slug: "all" }, ...subCategories];
+    return subCategories;
   }, [allCategories, products]);
 
-  const activeTab = tabs.find((t) => t.slug === activeSlug) ?? tabs[0];
-
-  // Hide scroll hint after user interaction
-  useEffect(() => {
-    const el = tabsRef.current;
-    if (!el) return;
-    const handleScroll = () => {
-      if (el.scrollLeft > 20) {
-        setShowScrollHint(false);
-      }
-    };
-    el.addEventListener("scroll", handleScroll);
-    // Auto-hide after 4 seconds
-    const timer = setTimeout(() => setShowScrollHint(false), 4000);
-    return () => {
-      el.removeEventListener("scroll", handleScroll);
-      clearTimeout(timer);
-    };
-  }, [tabs.length]);
-
-  // Filter products by selected active category tab
-  const filteredProducts = !activeTab || activeTab.slug === "all"
-    ? products
-    : products.filter((p) => p.categories?.some((c) => c.slug === activeTab.slug));
-
-  const viewAllHref = activeTab && activeTab.slug !== "all"
-    ? `/${activeTab.gender || "man"}/${activeTab.slug}`
-    : "/man";
-
   if (!mounted) return null;
-
-  // Shared Category Pills Component
-  const CategoryPills = ({ isMobile = false }: { isMobile?: boolean }) => (
-    <div className={`${isMobile ? "px-4" : "px-6 md:px-12"} pt-5 pb-2 flex flex-col gap-2.5 w-full`}>
-      <div className="w-full max-w-full">
-        <div
-          ref={isMobile ? tabsRef : undefined}
-          className="flex items-center gap-2.5 overflow-x-auto scrollbar-none scroll-smooth max-w-full pb-1.5 snap-x snap-mandatory"
-        >
-          {tabs.map((tab) => {
-            const isActive = activeTab?.slug === tab.slug;
-            return (
-              <button
-                key={tab.slug}
-                onClick={() => setActiveSlug(tab.slug)}
-                className={`snap-start px-5 py-2 rounded-full text-sm whitespace-nowrap transition-colors duration-200 ${
-                  isActive
-                    ? "bg-ivory text-green font-medium"
-                    : "bg-secondary text-ivory hover:bg-secondary/70"
-                }`}
-              >
-                {tab.name}
-              </button>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
 
   // Shared Product Grid Component
   const ProductGrid = ({ isMobile = false }: { isMobile?: boolean }) => (
     <div className={isMobile ? "px-4" : "px-6 md:px-12"}>
-      <h2 className="text-lg md:text-xl text-sage mt-3 mb-4">
-        {!activeTab || activeTab.slug === "all" ? "Best sellers" : activeTab.name}
-      </h2>
-      {filteredProducts.length === 0 ? (
+      <h2 className="text-lg md:text-xl text-sage mt-8 mb-4">Best sellers</h2>
+      {products.length === 0 ? (
         <div className="text-center py-12 text-sm text-muted-foreground rounded-2xl bg-muted">
-          No products found in this category.
+          No products yet.
         </div>
       ) : (
         <div className={`grid ${isMobile ? "grid-cols-2 gap-3" : "grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-5"}`}>
-          {filteredProducts.map((product) => (
+          {products.map((product) => (
             <ProductCard key={product._id} product={product} />
           ))}
         </div>
@@ -196,12 +133,12 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
       <div className="block md:hidden bg-background min-h-screen pt-[56px] pb-20">
         {trendingAboveHero && <TrendingGrid initialCategories={trending} />}
         <HeroSlider heroes={heroes} compact />
-        <CategoryPills isMobile />
+        <CategoryShowcase categories={showcaseCategories} />
         <ProductGrid isMobile />
-        {activeTab && (
+        {products.length > 0 && (
           <div className="mt-8 mb-12 flex justify-center px-4">
             <Link
-              href={viewAllHref}
+              href="/man"
               className="px-10 py-3 rounded-xl border-2 border-ivory text-base text-ivory hover:bg-ivory hover:text-green transition-colors"
             >
               View all
@@ -218,12 +155,12 @@ export function HomeClient({ heroes, trending, position, products }: HomeClientP
       <div className="hidden md:block pt-[56px]">
         {trendingAboveHero && <TrendingGrid initialCategories={trending} />}
         <HeroSlider heroes={heroes} />
-        <CategoryPills />
+        <CategoryShowcase categories={showcaseCategories} />
         <ProductGrid />
-        {activeTab && (
+        {products.length > 0 && (
           <div className="mt-10 mb-16 flex justify-center px-6 md:px-12">
             <Link
-              href={viewAllHref}
+              href="/man"
               className="px-10 py-3 rounded-xl border-2 border-ivory text-base text-ivory hover:bg-ivory hover:text-green transition-colors"
             >
               View all
