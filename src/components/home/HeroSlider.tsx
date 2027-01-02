@@ -4,6 +4,8 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { HeroSection } from "./HeroSection";
+import { HERO_IMAGE_WIDTH } from "./hero-image";
+import { sizedImage } from "@/lib/images";
 import { normalizeHref } from "@/lib/utils";
 
 interface Hero {
@@ -159,8 +161,9 @@ export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroS
             {compact ? (
               <Link href={normalizeHref(hero.ctaLink)} className="block relative w-full h-full">
                 <img
-                  src={hero.leftImage || hero.image}
+                  src={sizedImage(hero.leftImage || hero.image || "", HERO_IMAGE_WIDTH) || undefined}
                   alt={hero.title}
+                  loading={i === 0 ? "eager" : "lazy"}
                   draggable={false}
                   className="object-cover w-full h-full"
                 />
@@ -190,6 +193,7 @@ export function HeroSlider({ heroes, compact = false, intervalMs = 5000 }: HeroS
                 rightImage={hero.rightImage}
                 ctaText={hero.ctaText || ""}
                 ctaLink={hero.ctaLink || "/"}
+                priority={false}
               />
             )}
           </div>

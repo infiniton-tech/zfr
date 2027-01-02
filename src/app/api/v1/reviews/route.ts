@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { Review, Product } from "@/models";
 import { auth } from "@/lib/auth";
+import { refreshHomePage } from "@/lib/home-data";
 
 export async function GET(request: Request) {
   try {
@@ -70,6 +71,7 @@ export async function POST(request: Request) {
       comment: comment.trim(),
     });
 
+    refreshHomePage();
     return NextResponse.json({ data: review }, { status: 201 });
   } catch (error) {
     console.error("Failed to create review:", error);

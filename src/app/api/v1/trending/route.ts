@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
+import { refreshHomePage } from "@/lib/home-data";
 import { TrendingItem } from "@/models";
 
 export async function GET() {
@@ -41,6 +42,7 @@ export async function POST(request: Request) {
       sortOrder: sortOrder ?? 0,
       isActive: isActive ?? true,
     });
+    refreshHomePage();
     logAudit(session, {
       action: "create",
       entity: "trending",

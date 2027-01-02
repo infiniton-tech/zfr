@@ -56,6 +56,12 @@ export async function connectDB(): Promise<typeof mongoose> {
     });
   }
 
-  cached!.conn = await cached!.promise;
+  try {
+    cached!.conn = await cached!.promise;
+  } catch (error) {
+    // Let the next request retry instead of reusing the failed attempt
+    cached!.promise = null;
+    throw error;
+  }
   return cached!.conn;
 }

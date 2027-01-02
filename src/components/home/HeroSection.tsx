@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { HERO_IMAGE_WIDTH } from "./hero-image";
+import { sizedImage } from "@/lib/images";
 import { normalizeHref } from "@/lib/utils";
 
 interface HeroSectionProps {
@@ -12,9 +14,11 @@ interface HeroSectionProps {
   rightImage?: string;
   ctaText: string;
   ctaLink: string;
+  /** Off where the page preloads the banner itself, so hidden layouts download nothing */
+  priority?: boolean;
 }
 
-export function HeroSection({ title, subtitle, image, leftImage, rightImage, ctaText, ctaLink }: HeroSectionProps) {
+export function HeroSection({ title, subtitle, image, leftImage, rightImage, ctaText, ctaLink, priority = true }: HeroSectionProps) {
   const hasDualImages = leftImage && rightImage && leftImage !== rightImage;
   const singleImage = leftImage || image || "";
 
@@ -25,22 +29,22 @@ export function HeroSection({ title, subtitle, image, leftImage, rightImage, cta
           {/* Left Image */}
           <div className="relative w-full md:w-1/2 h-1/2 md:h-full">
             <Image
-              src={leftImage}
+              src={sizedImage(leftImage, HERO_IMAGE_WIDTH)}
               alt={`${title} left`}
               fill
               className="object-cover"
-              priority
+              priority={priority}
               sizes="(max-width: 768px) 100vw, 50vw"
             />
           </div>
           {/* Right Image */}
           <div className="relative w-full md:w-1/2 h-1/2 md:h-full">
             <Image
-              src={rightImage}
+              src={sizedImage(rightImage, HERO_IMAGE_WIDTH)}
               alt={`${title} right`}
               fill
               className="object-cover"
-              priority
+              priority={priority}
               sizes="(max-width: 768px) 100vw, 50vw"
             />
           </div>
@@ -49,11 +53,11 @@ export function HeroSection({ title, subtitle, image, leftImage, rightImage, cta
         /* Full Width Single Image */
         <div className="relative w-full h-full">
           <Image
-            src={singleImage}
+            src={sizedImage(singleImage, HERO_IMAGE_WIDTH)}
             alt={title}
             fill
             className="object-cover"
-            priority
+            priority={priority}
             sizes="100vw"
           />
         </div>

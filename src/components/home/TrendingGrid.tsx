@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { sizedImage } from "@/lib/images";
 import { normalizeHref } from "@/lib/utils";
 
 interface TrendingCategory {
@@ -125,7 +126,7 @@ export function TrendingGrid({ initialCategories }: { initialCategories?: Trendi
           >
             <div className="relative aspect-[3/4] overflow-hidden bg-muted w-full rounded-2xl">
               <Image
-                src={cat.image}
+                src={sizedImage(cat.image, 600)}
                 alt={cat.name}
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-108"

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { logAudit, summarizeChanges } from "@/lib/audit";
+import { refreshHomePage } from "@/lib/home-data";
 import { HeroSection } from "@/models";
 
 export async function PATCH(req: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -16,6 +17,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     const body = await req.json();
     const section = await HeroSection.findByIdAndUpdate(id, { $set: body }, { new: true }).lean();
     if (!section) return NextResponse.json({ error: { code: "NOT_FOUND", message: "Hero section not found" } }, { status: 404 });
+    refreshHomePage();
     logAudit(session, {
       action: "update",
       entity: "hero-section",
@@ -41,6 +43,7 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ id: 
     const { id } = await params;
     const section = await HeroSection.findByIdAndDelete(id).lean();
     if (section) {
+      refreshHomePage();
       logAudit(session, {
         action: "delete",
         entity: "hero-section",

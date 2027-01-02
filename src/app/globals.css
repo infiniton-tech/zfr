@@ -265,16 +265,21 @@
 
 /* Welcome intro — the logo is the loading sign: a ghost wordmark that
    fills left to right under a sweep of light, then the curtain lifts */
+/* Transform only, so it runs on the compositor while scripts are still loading */
 .zfr-intro {
-  transition: transform 600ms cubic-bezier(0.76, 0, 0.24, 1);
+  pointer-events: none;
+  animation: zfr-intro-lift 250ms cubic-bezier(0.76, 0, 0.24, 1) 450ms both;
   will-change: transform;
 }
-.zfr-intro-leave {
-  transform: translateY(-100%);
-  pointer-events: none;
+.zfr-intro .zfr-logo-loader {
+  animation: none;
 }
-.zfr-intro-meta {
-  animation: zfr-intro-fade 600ms ease-out 300ms both;
+.zfr-intro .zfr-logo-loader .zfr-logo-fill {
+  animation: zfr-logo-fill 400ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes zfr-intro-lift {
+  from { transform: none; }
+  to { transform: translateY(-100%); }
 }
 .zfr-logo-loader {
   animation: zfr-logo-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -282,14 +287,6 @@
 .zfr-logo-fill {
   animation: zfr-logo-fill 1400ms cubic-bezier(0.65, 0, 0.35, 1) both;
   filter: drop-shadow(0 8px 28px rgb(246 241 234 / 0.25));
-}
-.zfr-logo-loader:not(.zfr-logo-loader-loop) .zfr-logo-fill {
-  animation: zfr-logo-fill 1400ms cubic-bezier(0.65, 0, 0.35, 1) both, zfr-logo-glow 700ms ease-out 1300ms both;
-}
-@keyframes zfr-logo-glow {
-  0% { filter: drop-shadow(0 0 0 rgb(246 241 234 / 0)); }
-  50% { filter: drop-shadow(0 0 26px rgb(246 241 234 / 0.6)); }
-  100% { filter: drop-shadow(0 8px 28px rgb(246 241 234 / 0.25)); }
 }
 .zfr-logo-loader-loop .zfr-logo-fill {
   animation: zfr-logo-fill-loop 1800ms cubic-bezier(0.65, 0, 0.35, 1) infinite;
@@ -307,10 +304,7 @@
   55%, 75% { clip-path: inset(0 0 0 0); }
   100% { clip-path: inset(0 0 0 100%); }
 }
-@keyframes zfr-intro-fade {
-  0% { opacity: 0; }
-  100% { opacity: 1; }
-}
 @media (prefers-reduced-motion: reduce) {
   .zfr-logo-loader, .zfr-logo-fill { animation: none; }
+  .zfr-intro { display: none; }
 }

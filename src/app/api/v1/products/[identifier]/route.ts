@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import { connectDB } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { logAudit, summarizeChanges } from "@/lib/audit";
+import { refreshHomePage } from "@/lib/home-data";
 import { Product } from "@/models";
 
 function isObjectId(str: string) {
@@ -39,6 +40,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ identi
     const body = await req.json();
     const product = await Product.findByIdAndUpdate(identifier, { $set: body }, { new: true }).lean();
     if (!product) return NextResponse.json({ error: { code: "NOT_FOUND", message: "Product not found" } }, { status: 404 });
+    refreshHomePage();
     logAudit(session, {
       action: "update",
       entity: "product",
@@ -67,6 +69,7 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ iden
     }
     const product = await Product.findByIdAndDelete(identifier).lean();
     if (product) {
+      refreshHomePage();
       logAudit(session, {
         action: "delete",
         entity: "product",

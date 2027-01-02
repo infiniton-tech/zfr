@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
+import { refreshHomePage } from "@/lib/home-data";
 import { Product } from "@/models";
 
 export async function GET(request: Request) {
@@ -81,6 +82,7 @@ export async function POST(request: Request) {
     await connectDB();
     const body = await request.json();
     const product = await Product.create(body);
+    refreshHomePage();
     logAudit(session, {
       action: "create",
       entity: "product",
