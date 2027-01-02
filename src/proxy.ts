@@ -13,11 +13,11 @@ export function proxy(req: NextRequest) {
   const { nextUrl } = req;
   const token = getSessionToken(req);
   const isLoggedIn = !!token;
-  const isAdminRoute = nextUrl.pathname.startsWith("/admin");
+  const isAdminRoute = nextUrl.pathname.startsWith("/admin") && nextUrl.pathname !== "/admin/login";
   const isAuthRoute = nextUrl.pathname === "/login" || nextUrl.pathname === "/register";
 
   if (isAdminRoute && !isLoggedIn) {
-    return NextResponse.redirect(new URL("/login", nextUrl));
+    return NextResponse.redirect(new URL("/admin/login", nextUrl));
   }
 
   if (isAuthRoute && isLoggedIn) {

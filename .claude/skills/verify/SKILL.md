@@ -5,7 +5,7 @@ description: Build, launch, and visually verify this Next.js storefront (zfr-eco
 
 # Verify zfr-ecommerce
 
-Next.js App Router storefront + admin. MongoDB URI in `.env.local` (dev DB reachable; pages render without auth except `/admin/*`, which redirects to `/login`).
+Next.js App Router storefront + admin. MongoDB URI in `.env.local` (dev DB reachable; pages render without auth except `/admin/*`, which redirects to `/admin/login`).
 
 ## Launch
 
@@ -24,7 +24,7 @@ google-chrome --headless --disable-gpu --hide-scrollbars \
 
 - Mobile: `--window-size=390,844`.
 - Home has a 0.7s WelcomeSplash overlay; `--virtual-time-budget=8000` fast-forwards past it, `~900` captures the splash frame itself.
-- `/admin/*` unauthenticated → renders `/login`; verifying admin chrome needs a seeded admin login.
+- `/admin/*` unauthenticated → renders `/admin/login`; verifying admin chrome needs a seeded admin login.
 
 ## Gotchas
 
