@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
+import { refreshHomePage } from "@/lib/home-data";
 import { Category } from "@/models";
 
 export async function GET(request: Request) {
@@ -51,6 +52,7 @@ export async function POST(request: Request) {
       body.slug = body.slug.replace(/^\/+|\/+$/g, "").trim().toLowerCase();
     }
     const category = await Category.create(body);
+    refreshHomePage();
     logAudit(session, {
       action: "create",
       entity: "category",
@@ -79,6 +81,7 @@ export async function DELETE(request: Request) {
     }
     const categories = await Category.find({ _id: { $in: ids } }).select("name").lean();
     const result = await Category.deleteMany({ _id: { $in: ids } });
+    refreshHomePage();
     logAudit(session, {
       action: "delete",
       entity: "category",

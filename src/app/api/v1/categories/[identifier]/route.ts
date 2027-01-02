@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import { connectDB } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { logAudit, summarizeChanges } from "@/lib/audit";
+import { refreshHomePage } from "@/lib/home-data";
 import { Category } from "@/models";
 
 function isObjectId(str: string) {
@@ -53,6 +54,7 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ identi
     }
     const category = await Category.findByIdAndUpdate(identifier, { $set: body }, { new: true }).lean();
     if (!category) return NextResponse.json({ error: { code: "NOT_FOUND", message: "Category not found" } }, { status: 404 });
+    refreshHomePage();
     logAudit(session, {
       action: "update",
       entity: "category",
@@ -83,6 +85,7 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ iden
     const category = await Category.findById(identifier).select("name").lean();
     await Category.deleteMany({ $or: [{ _id: identifier }, { parentId: identifier }] });
     if (category) {
+      refreshHomePage();
       logAudit(session, {
         action: "delete",
         entity: "category",

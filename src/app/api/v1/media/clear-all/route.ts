@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { cloudinary } from "@/lib/cloudinary";
 import { auth } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
+import { refreshHomePage } from "@/lib/home-data";
 import { connectDB } from "@/lib/db";
 import { Product, Category, HeroSection, Look, TrendingItem, User } from "@/models";
 import fs from "fs/promises";
@@ -104,6 +105,7 @@ export async function POST(request: Request) {
       dbStats.users = uRes.modifiedCount || 0;
     }
 
+    refreshHomePage();
     logAudit(session, {
       action: "delete",
       entity: "media",

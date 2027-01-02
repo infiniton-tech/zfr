@@ -1,6 +1,11 @@
 import { LogoLoader } from "@/components/shared/LogoLoader";
 
-export default function RootLoading() {
+/**
+ * Full-screen wait for sections that read the request (shop, admin). Not an
+ * app-level loading.tsx: that would also cover the prerendered home page and
+ * play ahead of its own intro.
+ */
+export function RouteLoading() {
   return (
     <div
       className="fixed inset-0 z-[9999] flex select-none flex-col items-center justify-center bg-brand-fabric px-6 text-ivory"

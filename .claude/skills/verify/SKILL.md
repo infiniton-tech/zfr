@@ -23,7 +23,7 @@ google-chrome --headless --disable-gpu --hide-scrollbars \
 ```
 
 - Mobile: `--window-size=390,844`.
-- Home has a 2.3s WelcomeSplash overlay; `--virtual-time-budget=8000` fast-forwards past it, `~900` captures the splash frame itself.
+- Home has a 0.7s WelcomeSplash overlay; `--virtual-time-budget=8000` fast-forwards past it, `~900` captures the splash frame itself.
 - `/admin/*` unauthenticated → renders `/login`; verifying admin chrome needs a seeded admin login.
 
 ## Gotchas

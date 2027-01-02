@@ -3,7 +3,7 @@ import { Logo } from "@/components/shared/Logo";
 
 /**
  * The ZFR wordmark as a loading sign: a faint ghost of the logo that
- * fills with ivory from left to right and ends on a soft glow.
+ * fills with ivory from left to right.
  * `loop` repeats the fill for open-ended waits (route loading).
  */
 export function LogoLoader({ className, loop = false }: { className?: string; loop?: boolean }) {

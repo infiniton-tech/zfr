@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Heart } from "lucide-react";
 import { useWishlist } from "@/store/wishlist";
+import { sizedImage } from "@/lib/images";
 import { cn, formatPrice } from "@/lib/utils";
 
 interface ProductCardProps {
@@ -32,7 +33,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <Link href={`/product/${product.slug}`} className="block relative w-full h-full">
           {product.images?.[0] && (
             <Image
-              src={product.images[0]}
+              src={sizedImage(product.images[0], 600)}
               alt={product.name}
               fill
               className="object-cover transition-transform duration-500 group-hover:scale-105"

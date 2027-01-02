@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { logAudit, summarizeChanges } from "@/lib/audit";
+import { refreshHomePage } from "@/lib/home-data";
 import { TrendingItem } from "@/models";
 
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -16,6 +17,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     const body = await request.json();
     const item = await TrendingItem.findByIdAndUpdate(id, body, { new: true });
     if (!item) return NextResponse.json({ error: { code: "NOT_FOUND", message: "Item not found" } }, { status: 404 });
+    refreshHomePage();
     logAudit(session, {
       action: "update",
       entity: "trending",
@@ -41,6 +43,7 @@ export async function DELETE(_req: Request, { params }: { params: Promise<{ id: 
     const { id } = await params;
     const item = await TrendingItem.findByIdAndDelete(id);
     if (item) {
+      refreshHomePage();
       logAudit(session, {
         action: "delete",
         entity: "trending",

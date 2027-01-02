@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { connectDB } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { logAudit } from "@/lib/audit";
+import { refreshHomePage } from "@/lib/home-data";
 import { StoreSetting } from "@/models";
 
 export async function GET(request: Request) {
@@ -51,6 +52,7 @@ export async function POST(request: Request) {
       { new: true, upsert: true }
     ).lean();
 
+    refreshHomePage();
     logAudit(session, {
       action: "update",
       entity: "store-setting",

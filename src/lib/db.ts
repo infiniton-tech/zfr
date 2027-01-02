@@ -1,6 +1,7 @@
 import mongoose from "mongoose";
 import fs from "fs";
 import path from "path";
+import { PHASE_PRODUCTION_BUILD } from "next/constants";
 
 if (!process.env.MONGODB_URI) {
   try {
@@ -46,6 +47,12 @@ export async function connectDB(): Promise<typeof mongoose> {
     return cached!.conn;
   }
 
+  // Preview builds have no database. Waiting 30s per attempt on a localhost that
+  // is not there can exceed the build's 60s page limit, so fail at once.
+  if (!process.env.MONGODB_URI && process.env.NEXT_PHASE === PHASE_PRODUCTION_BUILD) {
+    throw new Error("MONGODB_URI is not set for this build");
+  }
+
   if (!cached!.promise) {
     const opts = {
       bufferCommands: false,
@@ -56,6 +63,12 @@ export async function connectDB(): Promise<typeof mongoose> {
     });
   }
 
-  cached!.conn = await cached!.promise;
+  try {
+    cached!.conn = await cached!.promise;
+  } catch (error) {
+    // Let the next request retry instead of reusing the failed attempt
+    cached!.promise = null;
+    throw error;
+  }
   return cached!.conn;
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { sizedImage } from "@/lib/images";
 
 export interface ShowcaseCategory {
   name: string;
@@ -16,7 +17,7 @@ function Tile({ cat, className, sizes }: { cat: ShowcaseCategory; className?: st
     >
       {cat.image && (
         <Image
-          src={cat.image}
+          src={sizedImage(cat.image, 1000)}
           alt={cat.name}
           fill
           sizes={sizes}
