@@ -19,7 +19,7 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
   const session = await auth();
 
   if (!session?.user || session.user.role !== "admin") {
-    redirect("/login");
+    redirect("/admin/login");
   }
 
   return (

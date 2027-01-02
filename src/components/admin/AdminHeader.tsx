@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Menu, X, LogOut, User } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useRouter } from "next/navigation";
+import { signOut } from "next-auth/react";
 import { Logo } from "@/components/shared/Logo";
 
 const navItems = [
@@ -24,6 +25,11 @@ export function AdminHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const router = useRouter();
 
+  const handleLogout = async () => {
+    await signOut({ redirect: false });
+    window.location.replace("/admin/login");
+  };
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="flex h-14 items-center justify-between px-4 md:px-6">
@@ -37,7 +43,7 @@ export function AdminHeader() {
             <User className="h-4 w-4 mr-2" />
             Store
           </Button>
-          <Button variant="ghost" size="sm" onClick={() => router.push("/logout")}>
+          <Button variant="ghost" size="sm" onClick={handleLogout}>
             <LogOut className="h-4 w-4 mr-2" />
             Logout
           </Button>
