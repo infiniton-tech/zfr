@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
-import { UserPlus } from "lucide-react";
+import { Pencil, UserPlus } from "lucide-react";
 import { toast } from "sonner";
 
 interface User {
@@ -36,6 +36,19 @@ export default function AdminUsersPage() {
   const [password, setPassword] = useState("");
   const [role, setRole] = useState<"admin" | "user">("admin");
   const [refreshKey, setRefreshKey] = useState(0);
+
+  const [editing, setEditing] = useState<User | null>(null);
+  const [editEmail, setEditEmail] = useState("");
+  const [editPassword, setEditPassword] = useState("");
+  const [currentPassword, setCurrentPassword] = useState("");
+
+  const openEdit = (user: User | null) => {
+    setShowForm(false);
+    setEditing(user);
+    setEditEmail(user?.email ?? "");
+    setEditPassword("");
+    setCurrentPassword("");
+  };
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -80,11 +93,36 @@ export default function AdminUsersPage() {
     }
   };
 
+  const handleEdit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editing) return;
+    setSubmitting(true);
+    try {
+      const res = await fetch(`/api/v1/users/${editing._id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: editEmail, password: editPassword, currentPassword }),
+      });
+      const json = await res.json();
+      if (res.ok) {
+        toast.success("Sign-in details updated");
+        openEdit(null);
+        setRefreshKey((k) => k + 1);
+      } else {
+        toast.error(json.error?.message || "Failed to update user");
+      }
+    } catch {
+      toast.error("Failed to update user");
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold tracking-tight">Users</h1>
-        <Button onClick={() => setShowForm(!showForm)} size="sm">
+        <Button onClick={() => { setEditing(null); setShowForm(!showForm); }} size="sm">
           <UserPlus className="h-4 w-4 mr-2" />
           {showForm ? "Cancel" : "Create Admin"}
         </Button>
@@ -130,6 +168,46 @@ export default function AdminUsersPage() {
         </form>
       )}
 
+      {editing && (
+        <form onSubmit={handleEdit} className="border rounded-lg p-4 space-y-4 bg-muted/20">
+          <h2 className="text-sm font-semibold tracking-wide">SIGN-IN DETAILS: {editing.name}</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label htmlFor="edit-email" className="text-xs">EMAIL</Label>
+              <Input id="edit-email" type="email" value={editEmail} onChange={(e) => setEditEmail(e.target.value)} required />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="edit-password" className="text-xs">NEW PASSWORD</Label>
+              <PasswordInput
+                id="edit-password"
+                value={editPassword}
+                onChange={(e) => setEditPassword(e.target.value)}
+                placeholder="Leave blank to keep the same"
+                autoComplete="new-password"
+                minLength={6}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="current-password" className="text-xs">YOUR CURRENT PASSWORD</Label>
+              <PasswordInput
+                id="current-password"
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                placeholder="To confirm it's you"
+                autoComplete="current-password"
+                required
+              />
+            </div>
+          </div>
+          <div className="flex gap-2">
+            <Button type="submit" disabled={submitting}>
+              {submitting ? "Saving..." : "Save"}
+            </Button>
+            <Button type="button" variant="outline" onClick={() => openEdit(null)}>Cancel</Button>
+          </div>
+        </form>
+      )}
+
       {loading ? (
         <p className="text-muted-foreground">Loading...</p>
       ) : (
@@ -141,6 +219,7 @@ export default function AdminUsersPage() {
                 <TableHead>Email</TableHead>
                 <TableHead>Role</TableHead>
                 <TableHead>Joined</TableHead>
+                <TableHead><span className="sr-only">Actions</span></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -154,10 +233,16 @@ export default function AdminUsersPage() {
                   <TableCell className="text-sm text-muted-foreground">
                     {u.createdAt ? new Date(u.createdAt).toLocaleDateString() : "—"}
                   </TableCell>
+                  <TableCell className="text-right">
+                    <Button variant="ghost" size="sm" onClick={() => openEdit(u)} aria-label={`Edit sign-in details for ${u.name}`}>
+                      <Pencil className="h-4 w-4 mr-2" />
+                      Edit
+                    </Button>
+                  </TableCell>
                 </TableRow>
               ))}
               {users.length === 0 && (
-                <TableRow><TableCell colSpan={4} className="text-center text-muted-foreground">No users found</TableCell></TableRow>
+                <TableRow><TableCell colSpan={5} className="text-center text-muted-foreground">No users found</TableCell></TableRow>
               )}
             </TableBody>
           </Table>

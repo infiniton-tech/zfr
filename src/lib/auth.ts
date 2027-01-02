@@ -2,6 +2,7 @@ import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import bcryptjs from "bcryptjs";
 import { connectDB } from "@/lib/db";
+import { restoreOwnerLogin } from "@/lib/owner-login";
 import { User } from "@/models";
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
@@ -23,7 +24,10 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
 
         try {
           await connectDB();
-          const user = await User.findOne({ email: credentials.email }).lean();
+          // Accounts are stored with a lowercase email
+          const email = String(credentials.email).trim().toLowerCase();
+          await restoreOwnerLogin(email, String(credentials.password));
+          const user = await User.findOne({ email }).lean();
           console.log("[AUTH] User found:", user ? "yes" : "no", "email:", credentials.email);
 
           if (!user) {
