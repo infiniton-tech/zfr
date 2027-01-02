@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Logo } from "@/components/shared/Logo";
 import { useRouter } from "next/navigation";
 import { Input } from "@/components/ui/input";
+import { PasswordInput } from "@/components/ui/password-input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 
@@ -91,9 +92,8 @@ export default function RegisterPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="password" className="text-xs tracking-wider">Password</Label>
-            <Input
+            <PasswordInput
               id="password"
-              type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="h-11 rounded-xl border-border focus:border-foreground"
@@ -103,9 +103,8 @@ export default function RegisterPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="confirm" className="text-xs tracking-wider">Confirm password</Label>
-            <Input
+            <PasswordInput
               id="confirm"
-              type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               className="h-11 rounded-xl border-border focus:border-foreground"
